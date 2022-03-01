@@ -1,6 +1,6 @@
 ## Requirements[](#requirements)
 
-* The minimum supported Android SDK version is 21 (Android 5.0 Lollipop).
+- [x] The minimum supported Android SDK version is 21 (Android 5.0 Lollipop).
 
 ## Get API access[](#get-api-access)
 In order to gain access Rezolve’s services, you will need to fill-in and submit our request form which can be found here:
