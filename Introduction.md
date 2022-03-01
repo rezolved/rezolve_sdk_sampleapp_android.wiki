@@ -29,11 +29,13 @@ The Rezolve Inside™ SDK is a full-featured application suite. Capabilities tha
 
 Please, find below a table with the most common terms & abbreviations used throughout this SDK documentation.
 
-Term	Definition
-Partner	The owner of a mobile application and audience. It is the Partner who wishes to integrate the Rezolve Inside™ SDK capabilities with their app.
-Developer	The mobile app developer acting on behalf of the Partner.
-Consumer	The end user of the Partner's mobile app.
-SDK	Refers to the Rezolve Inside™ SDK, unless otherwise specified.
-RCE	Rezolve Cloud Engine, the online Rezolve application for managing your Products and Categories.
-RXP	Rezolve Experience, the online Rezolve portal for creating Geozones of interest, and linking them to target offerings.
-For more information on Rezolve, please visit https://rezolve.com
+| Term | Definition |
+| --- | --- |
+| Partner | The owner of a mobile application and audience. It is the Partner who wishes to integrate the Rezolve Inside™ SDK capabilities with their app. |
+| Developer | The mobile app developer acting on behalf of the Partner. |
+| Consumer | The end user of the Partner's mobile app. |
+| SDK | Refers to the Rezolve Inside™ SDK, unless otherwise specified. |
+| RCE | Rezolve Cloud Engine, the online Rezolve application for managing your Products and Categories. |
+| RXP | Rezolve Experience, the online Rezolve portal for creating Geozones of interest, and linking them to target offerings. |
+	
+For more information on Rezolve, please visit [https://rezolve.com](https://rezolve.com)
