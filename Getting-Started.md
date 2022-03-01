@@ -37,12 +37,26 @@ dependencies {
     def rezolveSdkVersion = "3.1.1"
     def rezolveSdkScanVersion = "3.0.0"
     // ...
+
+    // core SDK, required for any other functionality
     implementation "com.rezolve.sdk:core-android:$rezolveSdkVersion"
+
+    // required to conduct payments via Rezolve SDK
     implementation "com.rezolve.sdk:payment-android:$rezolveSdkVersion"
+
+    // required to handle RXP engagements, including Acts and Info Pages
     implementation "com.rezolve.sdk:ssp-android:$rezolveSdkVersion"
+
+    // optional module with ready-to-go implementation of geofence detector based on Google API.
     implementation "com.rezolve.sdk:ssp-google-geofence:$rezolveSdkVersion"
+
+    // required to process image and audio engagements
     implementation "com.rezolve.sdk:resolver:$rezolveSdkVersion"
+
+    // required to provide image and audio scan capabilities
     implementation "com.rezolve.sdk:scan-android:$rezolveSdkScanVersion"
+
+    // optional module that provides image and audio scan capabilities for devices using x86 architecture.
     implementation "com.rezolve.sdk:scan-android-x86:$rezolveSdkScanVersion"
     // ...
 }
