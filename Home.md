@@ -10,5 +10,5 @@ Rezolve brings the offline world and the digital world together beautifully. Our
 * Instant deployment. Drop a pin in a map to start promoting today
 
 ## Contents
-***
+
 * [Introduction](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Introduction)
