@@ -113,3 +113,5 @@ class RefreshTokenCallbackToBlockingCall {
     }
 }
 ```
+
+Another example of AuthRequestProvider can be found [in our sample app](https://github.com/rezolved/rezolve_sdk_sampleapp_android/blob/develop/app/src/main/java/com/rezolve/sdk_sample/App.java#L87).
