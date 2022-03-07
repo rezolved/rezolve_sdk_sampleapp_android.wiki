@@ -94,12 +94,15 @@ After the JWT is created, POST it to the Rezolve registration endpoint. This wil
 Example, using Sandbox endpoint:
 
 ```js
-POST: https://core.sbx.eu.rezolve.com/api/v1/authentication/register
+POST: https://core.sbx.eu.rezolve.com/api/v2/authentication/register
 -H content-type: application/json
 -H x-rezolve-partner-apikey: your-api-key
 -H authorization: Bearer signed-jwt
 -d {
-    "email": "user@example.com"
+  "name": "John Doe",
+  "last_name": "Doe",
+  "first_name": "John",
+  "email": "user@domain.com"
 }
 
 Responses:
