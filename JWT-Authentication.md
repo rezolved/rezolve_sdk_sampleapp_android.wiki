@@ -77,12 +77,9 @@ HMACSHA512(
 Sign the header and payload with the `partner_auth_key`. It is not necessary to decode the key before using it. Pass the whole value as a string to your library's `getBytes` method.
 
 You may need to specify the charset as UTF8. 
-Example 1, Microsoft: `SecretKey(Encoding.UTF8.GetBytes(key));`
-Example 2, Java: `Secret.getBytes("UTF-8");`
+* Example 1, Microsoft: `SecretKey(Encoding.UTF8.GetBytes(key));`
+* Example 2, Java: `Secret.getBytes("UTF-8");`
 
-eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.
-eyJyZXpvbHZlX2VudGl0eV9pZCI6IjpOT05FOiIsInBhcnRuZXJfZW50aXR5X2lkIjoiMTIzIiwiZXhwIjoxNTIwODY5NDcwfQ.
-5y2e6QpUKcqTNLTv75nO6a6iFPVxrF8YeAH5NTg2ZO9dkub31GEs0N46Hu2IJf1bQ_vC2IOO9Z2N7drmvA_AKg
 The resulting JWT will look something like this (except without linebreaks); the first third is the header, the second third the payload, and the last third the signature:
 
 ```js
