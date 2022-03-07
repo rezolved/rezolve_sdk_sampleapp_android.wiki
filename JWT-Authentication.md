@@ -102,12 +102,37 @@ POST: https://core.sbx.eu.rezolve.com/api/v1/authentication/register
     "email": "user@example.com"
 }
 
-Success response:
+Responses:
+
+201 OK
 {
-    "entity_id" : "entity123",
-    "partner_id" : "3"
+  "partner_id": "4",
+  "entity_id": "d89d-d34fd-fddf45g8xc7-x8c7fddg"
+}
+
+400 Bad Request
+{
+  "errors": [
+    {
+      "type": "Bad Request",
+      "message": "Missing required parameters in request body. Required: [\"field1\", \"field2\"]",
+      "code": "6"
+    }
+  ]
+}
+
+422 Unprocessable entity
+{
+  "errors": [
+    {
+      "type": "Bad Request",
+      "message": "Incorrect or malformed parameters",
+      "code": "5"
+    }
+  ]
 }
 ```
+
 The endpoint will reply with an entity id and the partner id. You should save the Rezolve Entity Id to your authentication database and associate it with the user's record.
 
 ## Logging in a User[](#login-user)
