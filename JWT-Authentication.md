@@ -102,6 +102,7 @@ POST: https://core.sbx.eu.rezolve.com/api/v1/authentication/register
     "email": "user@example.com"
 }
 
+Success response:
 {
     "entity_id" : "entity123",
     "partner_id" : "3"
