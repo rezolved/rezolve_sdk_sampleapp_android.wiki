@@ -192,7 +192,7 @@ HMACSHA512(
 Sign the header and payload with the `partner_auth_key.`
 
 ### Generating the device_id[](#device-id)
-```js
+```java
 // generate the random id
 String deviceId = UUID.randomUUID().toString();
 
