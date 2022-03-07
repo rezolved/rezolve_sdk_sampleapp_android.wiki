@@ -99,7 +99,7 @@ POST: https://core.sbx.eu.rezolve.com/api/v1/authentication/register
 -H x-rezolve-partner-apikey: your-api-key
 -H authorization: Bearer signed-jwt
 -d {
-"email": "user@example.com"
+    "email": "user@example.com"
 }
 
 {
