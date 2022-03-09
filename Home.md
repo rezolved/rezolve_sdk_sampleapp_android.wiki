@@ -15,3 +15,4 @@ Rezolve brings the offline world and the digital world together beautifully. Our
 * [JWT Authentication](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/JWT-Authentication)
 * [Getting Started](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Getting-Started)
 * [Core SDK Integration](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Core-SDK-Integration)
+* [Customer Profile Management](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Consumer-Profile-Management)
