@@ -49,6 +49,6 @@ rezolveSession.getCustomerProfileManager().update(customerProfile, new CustomerP
 });
 ```
 
-Even though updating user data is not required to access the engagements, we need certain data to process the product purchase. In most standard usecase it is filled `CustomerProfile`, `Phone`, at least one `Address` and `PaymentCard`.
+Even though updating user data is not required to access the engagements, we need certain data to process the product purchase. In most standard usecase it is updated `CustomerProfile` and at least one `Phone`, `Address` and `PaymentCard`.
 
 // TODO: link to buy flow chapter
