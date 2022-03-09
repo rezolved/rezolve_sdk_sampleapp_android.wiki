@@ -25,7 +25,16 @@ customerProfile.setEmail("user@example.com");
 customerProfile.setTitle("Mr.");
 customerProfile.setFirstName("John");
 customerProfile.setLastName("Doe");
-...
+
+String currentLocale = Locale.getDefault().getLanguage() + "_" + Locale.getDefault().getCountry();
+DeviceProfile device = new DeviceProfile(deviceId, Build.MANUFACTURER, currentLocale);
+List<DeviceProfile> deviceProfiles = new ArrayList<>();
+deviceProfiles.add(deviceProfile);
+
+customerProfile.setDevices(deviceProfiles);
+customerProfile.setDateCreated(String.valueOf(System.currentTimeMillis()));
+customerProfile.setDateUpdated(String.valueOf(System.currentTimeMillis()));
+customerProfile.setLocale(Locale.getDefault().getCountry());
 
 rezolveSession.getCustomerProfileManager().update(customerProfile, new CustomerProfileCallback() {
             @Override
@@ -35,9 +44,11 @@ rezolveSession.getCustomerProfileManager().update(customerProfile, new CustomerP
 
             @Override
             public void onError(@NonNull RezolveError error) {
-                //handle error response
+                // handle error response
             }
 });
 ```
 
 Even though updating user data is not required to access the engagements, we need certain data to process the product purchase. In most standard usecase it is filled `CustomerProfile`, `Phone`, at least one `Address` and `PaymentCard`.
+
+// TODO: link to buy flow chapter
