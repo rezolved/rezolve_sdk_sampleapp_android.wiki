@@ -1,5 +1,3 @@
-## Scan module setup
-
 ### Dependencies
 These dependencies are required by the Scan module. They should be added in a project `build.gradle`:
 ```
