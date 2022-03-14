@@ -18,7 +18,7 @@ dependencies {
 
 ### Rxp SDK builder
 `RxpSdk` should be initialized in Android application class `onCreate()` method:
-```
+```kotlin
 override fun onCreate() {
    // your initialization
 }
@@ -53,7 +53,7 @@ The process of initialization by using the builder. Here are a list of variables
 * `sspActManager` is a `SspActManager` instance communicating with `SspHttpClientInterface` implementation instance inside
 
 Rxp sdk `rxpSdk` instance creation:
-```
+```kotlin
 val rxpSdk = RxpSdk.Builder(APP_CONTEXT)
    .authenticator(authenticator)
    .accessTokenFlowable(accessTokenFlowable)
@@ -69,7 +69,7 @@ val rxpSdk = RxpSdk.Builder(APP_CONTEXT)
 ```
 
 `LocationHelper` is a singleton `LocationUpdateListener` implementation which allows to handle location updates. `getInstance` method allows to get a synchronized instence of `LocationHelper` by using an application context. `observeLocationAsFlow()` is a custom extension where you can handle locations by using `LocationUpdateListener` interface implementation. A sample how it can be realized:
-```
+```kotlin
 fun LocationHelper.observeLocationAsFlow() = callbackFlow {
     // sending last known location
     trySend(this@observeLocationAsFlow.lastKnownLocation)
@@ -90,6 +90,6 @@ val locationFlow = LocationHelper.getInstance(APP_CONTEXT).observeLocationAsFlow
 ```
 
 Initialization rxp sdk client by using `RxpSdkProvider` and `rxpSdk` instance:
-```
+```kotlin
 RxpSdkProvider.sdk = rxpSdk
 ```
