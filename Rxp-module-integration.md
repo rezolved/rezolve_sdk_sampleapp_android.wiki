@@ -9,7 +9,7 @@
 
 ### Dependencies
 These dependencies are required by the Rxp module. They should be added in a project `build.gradle`:
-```
+```gradle
 dependencies {
    def rezolveSdk = "2616-bitplaces-5452b67"
    implementation "com.rezolve.sdk:rxp-android:$rezolveSdk"
