@@ -118,3 +118,5 @@ productManager.getProduct(
     }
 );
 ```
+
+Similar as with Merchants, you can use `ProductManager.searchProducts(@NonNull final Context context, @NonNull ProductSearchData searchData, @NonNull final ProductSearchInterface productSearchInterface)` to search products by key phrase.
