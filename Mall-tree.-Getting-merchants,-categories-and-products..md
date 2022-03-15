@@ -12,7 +12,13 @@ MerchantManager merchantManager = RezolveSDK.peekInstance().getRezolveSession().
 merchantManager.getMerchants(context, MerchantManager.MerchantVisibility.VISIBLE, new MerchantCallback() {
     @Override
     public void onGetMerchantsSuccess(List<Merchant> merchants) {
-                
+
+                // you can now access list of Merchants
+                Merchant merchant = merchants.get(0);
+                String name = merchant.getName();
+                List<String> bannerThumbs = merchant.getBannerThumbs();
+                String currencyCode = merchant.getCurrencyCode();
+                String currencySymbol = merchant.getCurrencySymbol();
     }
 
     @Override
@@ -57,25 +63,57 @@ merchantManager.searchMerchants(context, merchantSearchData, new MerchantSearchI
 
 ### Getting root category[](#root-category)
 
-Next step is to [get selected Merchant's root category](https://github.com/rezolved/rezolve_sdk_sampleapp_android/blob/develop/app/src/main/java/com/rezolve/sdk_sample/ProductListActivity.java#L186):
+Next step is to [get selected Merchant's root category](https://github.com/rezolved/rezolve_sdk_sampleapp_android/blob/develop/app/src/main/java/com/rezolve/sdk_sample/ProductListActivity.java#L186). Since results are paginated you need to define your `PageNavigationFilter` for both categories and products returned from this endpoint:
 
 ```java
 ProductManager productManager = RezolveSDK.peekInstance().getRezolveSession().getProductManager();
 
+PageNavigationFilter pageNavigationCategoryFilter= new PageNavigationFilter();
+pageNavigationFilter.setSortBy(PageNavigationFilter.SortBy.NAME);
+pageNavigationFilter.setSortDirection(PageNavigationFilter.SortDirection.ASC);
+pageNavigationFilter.setItemsPerPage(PageNavigationFilter.ItemLimit.LIMIT_30);
+pageNavigationFilter.setPageNumber(4);
+
+PageNavigationFilter pageNavigationProductFilter = PageNavigationFilter.getDefault(-1); // you can also use default filter like this
+
 productManager.getProductsAndCategories(
     merchant.getId(),
     null,
-    PageNavigationFilter.getDefault(-1),
-    PageNavigationFilter.getDefault(-1), 
+    pageNavigationCategoryFilter,
+    pageNavigationProductFilter, 
     new ProductCallback() {
         @Override
         public void onGetProductsAndCategoriesSuccess(Category category) {
-                                
+             Category parentCategory = category;
+             List<Category> childCategories = category.getCategoryPageResult().getItems();
+             List<DisplayProduct> childProducts = category.getProductPageResult().getItems();
         }
 
         @Override
         public void onError(@NonNull RezolveError error) {
                                 
+        }
+    }
+);
+```
+
+To get to the next level of category tree you need to make the same call, but replace second argument with selected `category.getId()`.
+To get `Product` details use `ProductManager.getProduct(...)` method:
+
+```java
+productManager.getProduct(
+    this,
+    merchant.getId(),
+    category.getId(),
+    selectedProduct.getId(),
+    new ProductCallback() {
+        public void onGetProductSuccess(Product product) {
+            String title = product.getTitle();
+            float price = product.getPrice();
+        }
+
+        public void onError(@NonNull RezolveError error) {
+        
         }
     }
 );
