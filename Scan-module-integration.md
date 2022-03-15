@@ -1,45 +1,42 @@
-### Dependencies
+### Prerequisites[](#prerequisites)
+To integrate scan module with rest of Rezolve systems, first you need to complete SspActManager integration (LINK NEEDED), including creation of [RezolveConfiguration](https://github.com/rezolved/rezolve_sdk_sampleapp_android/blob/develop/app/src/main/java/com/rezolve/sdk_sample/App.java#L144):
+
+```java
+int desiredImageWidthInPixels = 400;
+
+new ResolverConfiguration.Builder(rezolveSDK)
+                .enableBarcode1dResolver(true)
+                .enableCoreResolver(true)
+                .enableSspResolver(sspActManager, desiredImageWidthInPixels)
+                .build(this);
+```
+This will allow to "translate" result of a scan into a meaningful `ContentResult`.
+
+### Dependencies[](#dependencies)
 These dependencies are required by the Scan module. They should be added in a project `build.gradle`:
-```gradle
+```
 dependencies {
     def sdkScanVersion = "3.0.1"
     implementation "com.rezolve.sdk:scan-android:$sdkScanVersion"
-    implementation "com.rezolve.sdk:scan-android-x86:$sdkScanVersion"
+    implementation "com.rezolve.sdk:scan-android-x86:$sdkScanVersion" // optional module, required for support of x86 devices
 }
 ```
 
-### Permissions
-These permission are required for the Scan module usage. The module uses device camera and audio. The sample demonstrates how it can be implemented:
-```java
-if (!PermissionChecker.checkSelfPermission(context, Manifest.permission.CAMERA) == PermissionChecker.PERMISSION_GRANTED) {
-   String[] permissions = { Manifest.permission.CAMERA; };
-   requestPermissions(permissions, PERMISSION_CODE);
-}  else if(!PermissionChecker.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PermissionChecker.PERMISSION_GRANTED) {
-   String[] permissions = { Manifest.permission.RECORD_AUDIO; };
-   requestPermissions(permissions, PERMISSION_CODE);
-}
+### Permissions[](#permissions)
+The module uses device camera and audio. These permission are required for the Scan module usage.
+```
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
 ```
 
-Permissions result can be handled by `onRequestPermissionsResult`:
-```java
-@Override
-public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-   for (int i = 0; i < permissions.length; i++) {
-      if(Manifest.permission.CAMERA.equals(permissions[i]) && grantResults[i] == PermissionChecker.PERMISSION_GRANTED) {
-         // cam permission was granted
-      }
-      if(Manifest.permission.RECORD_AUDIO.equals(permissions[i]) && grantResults[i] == PermissionChecker.PERMISSION_GRANTED) {
-         // micpermission was granted
-      }
-   }
-   super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-}
+Please consult official Android docummentation for details about implementing runtime permissions.
+
+### Implementation[](#implementation)
+
+Sample implementation can be found [here](https://github.com/rezolved/rezolve_sdk_sampleapp_android/blob/develop/app/src/main/java/com/rezolve/sdk_sample/ScanActivity.java).
+
+`RezolveScanView` view component allows to show camera view:
 ```
-
-### Implementation
-
-`RezolveScanView` view component allows to appear scanning in UI by using XML:
-```xml
 <com.rezolve.sdk.views.RezolveScanView
       android:id="@+id/rezolve_scan_view"
       android:layout_width="match_parent"
@@ -47,104 +44,130 @@ public void onRequestPermissionsResult(int requestCode, @NonNull String[] permis
 ```
 
 `RezolveScanView` instance can be found by using `findViewById`:
+
 ```java
 RezolveScanView scanView = findViewById(R.id.rezolve_scan_view);
-
 ```
 
-`AudioScanManager ` and `VideoScanManager ` instances allow to manipulate and use the functionality of the Scan module. `AudioScanManagerProvider.getAudioScanManager()` returns an `AudioScanManager ` instance, and `VideoScanManagerProvider.getVideoScanManager()` returns a `VideoScanManager ` instance. Those managers are needed to manage the module and handle data:
+`AudioScanManager` and `VideoScanManager` instances allow to manipulate and use the functionality of the Scan module. `AudioScanManagerProvider.getAudioScanManager()` returns an `AudioScanManager` instance, and `VideoScanManagerProvider.getVideoScanManager()` returns a `VideoScanManager` instance. Those managers are needed to manage the module and handle data:
+
 ```java
 private AudioScanManager audioScanManager = AudioScanManagerProvider.getAudioScanManager();
 private VideoScanManager videoScanManager = VideoScanManagerProvider.getVideoScanManager();
 ```
 
-### Scan module usage
+### Scan module usage[](#usage)
 
-Creating `unresolvedListener` to handle a `payload` by implementing `UnresolvedListener ` interface. For example, it can be used to handle `QRCODE`:
+First, create a listener for scan callbacks:
+
 ```java
-private final UnresolvedListener unresolvedListener = payload -> {
-   if ("QRCODE".equals(payload.getProtocol())) {
-      String payloadValue = payload.getBaseValue();
-      // handle payload
-   }
-}
+    private final ResolveResultListener resolveResultListener = new ResolveResultListener() {
+        @Override
+        public void onProcessingStarted(@NonNull UUID uuid) {
+            Log.d(TAG, "onProcessingStarted: " + uuid);
+            processingStarted();
+        }
+
+        @Override
+        public void onProcessingFinished(@NonNull UUID uuid) {
+            Log.d(TAG, "onProcessingFinished: " + uuid);
+            processingFinished();
+        }
+
+        @Override
+        public void onProcessingUrlTriggerStarted(@NonNull UUID uuid, @NonNull UrlTrigger urlTrigger) {
+            Log.d(TAG, "onProcessingUrlTriggerStarted: " + uuid + " url: " + urlTrigger.getUrl());
+        }
+
+        @Override
+        public void onContentResult(@NonNull UUID uuid, @NonNull ContentResult result) {
+            Log.d(TAG, "onContentResult: " + result);
+            if(result instanceof ProductResult) {
+                ProductResult productResult = (ProductResult) result;
+                onProductResult(productResult.getProduct(), productResult.getCategoryId());
+            } else if(result instanceof CategoryResult) {
+                CategoryResult categoryResult = (CategoryResult) result;
+                onCategoryResult(categoryResult.getCategory(), categoryResult.getMerchantId());
+            } else if(result instanceof SspActResult) {
+                SspActResult act = (SspActResult) result;
+                if (act.sspAct.getPageBuildingBlocks() != null && !act.sspAct.getPageBuildingBlocks().isEmpty()) {
+                    onSspActResult(act);
+                }
+            } else if(result instanceof SspProductResult) {
+
+            } else if(result instanceof SspCategoryResult) {
+
+            }
+        }
+
+        @Override
+        public void onResolverError(@NonNull UUID uuid, @NonNull ResolverError resolverError) {
+            if(resolverError instanceof  ResolverError.Error) {
+                ResolverError.Error error = (ResolverError.Error) resolverError;
+                onScanError(error.rezolveError.getErrorType(), error.message);
+            }
+        }
+    };
 ```
 
-Adding your vide scan manager listener (or audio scan manager listener) by using `videoManager` (or `audioScanManager`). `ScanResultProcessorProvider` allows to get a scan result processor by using `getScanResultProcessor()`. That processor allows to add unresolved listener:
+Create image reader when your fragment or activity is created:
 ```java
-@Override
-public void onStart() {
-   videoManager.addVideoScanManagerListener(yourVideoScanManagerListener);
-   audioScanManager.addAudioScanManagerListener(yourAudioScanManagerListener);
-   ScanResultProcessorProvider.getScanResultProcessor().addUnresolvedListener(unresolvedListener);    
-}
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_scan);
+
+        videoScanManager.createImageReader();
+    }
 ```
 
-Setting torch mode for the video scan by using `videoScanManager`:
+It is recommended to check the state of required permissions each time before start of scanning in case user has revoked permissions.
+
+If `RECORD_AUDIO` permission was given you can initialize audio scan.
+If `CAMERA` permission was given you can initialize video scan.
+
 ```java
-videoScanManager.setTorch(false);
+    @Override
+    protected void onResume() {
+        super.onResume();
+        ResolverResultListenersRegistry.getInstance().add(resolveResultListener);
+
+        String[] scannerPermissions = {Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO};
+        Permissions.check(this, scannerPermissions, null, null, new PermissionHandler() {
+            @Override
+            public void onGranted() {
+                audioScanManager.clearCache();
+                audioScanManager.startAudioScan();
+
+                videoScanManager.clearCache(); // clears cached scan results
+                videoScanManager.startCamera(); // starts camera preview
+                videoScanManager.attachReader(); // adds watermark detection
+            }
+        });
+    }
 ```
 
-In order to start audio scan `startAudioScan()` should be called from `audioScanManager`. `audioScanManager.clearCache()` allows to clear a cache from an aduio scan manager.
+When your fragment or activity is paused, stop scan managers and remove the listener from registry to avoid memory leaks. When it goes into onDestroy state, destroy the image reader:
+
 ```java
-@Override
-public void onResume() {
-   super.onResume();
-   audioScanManager.clearCache();
-   audioScanManager.startAudioScan();
-   ...
-}
+    @Override
+    protected void onPause() {
+        super.onPause();
+        videoScanManager.detachReader();
+        audioScanManager.stopAudioScan();
+        audioScanManager.destroy();
+        ResolverResultListenersRegistry.getInstance().remove(resolveResultListener);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        videoScanManager.destroyImageReader();
+    }
 ```
 
-In order to start videio scan `startCamera()` should be called from `videoScanManager`. `videoScanManager.clearCache()` allows to clear a cache from a video scan manager.
-```java
-public void onResume() {
-   super.onResume();
-   videoScanManager.clearCache();
-   videoScanManager.startCamera();
-   ...
-}
-```
+It is also popular to implement Rezolve Scan module in "scan on demand" mode. In this case you should add/remove watermark reader on user's demand:
 
-In order to stop video scanning you should call `detachReader()` and `stopCamera()` of a video scan manager. `detachReader()` detaches a render from the view. `stopCamera()` stops the video scan.
-```java
-@Override
-public void onPause() {
-   videoScanManager.detachReader();
-   videoScanManager.stopCamera();
-}
-```
-
-To stop audio scanning you should call `stopAudioScan()` and `destroy()` of a audio scan manager. `stopAudioScan()` stops the audio scan and `destroy()` cleans internal module instances and dependencies.
-```java
-@Override
-public void onPause() {
-   audioScanManager.stopAudioScan();
-   audioScanManager.destroy();
-}
-```
-
-All listeners used inside scan module have to be unsibescribed. That mechanism allows to avoid memory leaks. Those listeners can be unsubscribed like that:
-```java
-@Override
-public void onStop() {
-   ScanResultProcessorProvider.getScanResultProcessor().removeUnresolvedListener(unresolvedListener);
-   videoScanManager.removeVideoScanManagerListener(videoScanManagerListener);
-   audioScanManager.removeAudioScanManagerListener(audioScanManagerListener);
-   super.onStop();
-}
-```
-
-Also `destroyImageReader()` of a video scan manager should be called as well. `destroyImageReader()` allows to clean internal sources of video scan manager.
-```java
-@Override
-public void onDestroy() {
-   videoScanManager.destroyImageReader();
-}
-```
-
-### Video scan sample
-Small sample of video scanning by using `videoScanManager` demonstrates how it can be used. By tapping down on the button there is a video scanning. `videoScanManager.clearCache()` and `videoScanManager.attachReader()` methods allow to start a scan process. `videoScanManager.detachReader()` method stops the video scan process. That happens after tap up.
 ```java
 button.setOnTouchListener(new View.OnTouchListener() {
    @Override
@@ -158,7 +181,7 @@ button.setOnTouchListener(new View.OnTouchListener() {
 
          case MotionEvent.ACTION_OUTSIDE:
          case MotionEvent.ACTION_UP:
-            // video scan stop
+            // video scan stopped
             videoScanManager.detachReader();
             return true;
       }
@@ -166,4 +189,14 @@ button.setOnTouchListener(new View.OnTouchListener() {
       return false;
    }
 });
+``` 
+
+### Torch[](#torch)
+
+`VideoScanManager` also provides some helper methods to operate torch:
+
+```java
+videoScanManager.isTorchSupported(); // true if torch is supported on a device
+videoScanManager.isTorchOn(); // true if torch is currently turned on
+videoScanManager.setTorch(boolean isOn); // turns the torch on/off
 ```
