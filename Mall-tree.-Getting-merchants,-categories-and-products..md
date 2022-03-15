@@ -61,7 +61,7 @@ merchantManager.searchMerchants(context, merchantSearchData, new MerchantSearchI
         });
 ```
 
-### Getting root category[](#root-category)
+### Getting categories[](#categories)
 
 Next step is to [get selected Merchant's root category](https://github.com/rezolved/rezolve_sdk_sampleapp_android/blob/develop/app/src/main/java/com/rezolve/sdk_sample/ProductListActivity.java#L186). Since results are paginated you need to define your `PageNavigationFilter` for both categories and products returned from this endpoint:
 
@@ -98,6 +98,9 @@ productManager.getProductsAndCategories(
 ```
 
 To get to the next level of category tree you need to make the same call, but replace second argument with selected `category.getId()`.
+
+### Getting products[](#products)
+
 To get `Product` details use `ProductManager.getProduct(...)` method:
 
 ```java
