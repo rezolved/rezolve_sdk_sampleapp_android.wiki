@@ -1,26 +1,18 @@
-### RxpSdk
-`RxpSdk` is a common SDK client which allows android developers to use the client and mange all features of Rxp module by using that one:
+### RxpSdk[](#rxpsdk)
+`RxpSdk` is a common SDK client which allows android developers to use following features:
 * authentication handling
-* access tocken updating
-* manage and handle geofence engagement
-* location updates watching
-* push notifications configuration
-* a lot of other helper features
+* updating access token
+* manage and handle geofence engagements
+* monitoring location updates
+* configuration of push notifications
+* and others
 
-### Dependencies
+### Dependencies[](#dependencies)
 These dependencies are required by the Rxp module. They should be added in a project `build.gradle`:
 ```gradle
 dependencies {
-   def rezolveSdk = "2616-bitplaces-5452b67"
+   def rezolveSdk = "2616-bitplaces-5452b67" // TODO: Update it with proper, tagged version after we do the official release of new sdk.
    implementation "com.rezolve.sdk:rxp-android:$rezolveSdk"
-}
-```
-
-### Rxp SDK builder
-`RxpSdk` should be initialized in Android application class `onCreate()` method:
-```kotlin
-override fun onCreate() {
-   // your initialization
 }
 ```
 
@@ -36,60 +28,44 @@ Below the table describes `Rxp` interfaces are required to handle its state and 
 | SspGeofenceDetector | A geofence observable wrapper interface which allows to register/unregister `Geofence` instances, as well as `SspGeofenceMonitor` instences. |
 | SspActManager | A manager class allows to make `SSP GET/POST` requests and handle their responses. As well as submit answers by using `String actId`, `SspActSubmission sspActSubmission`, and `SspSubmitActDataInterface sspSubmitActDataInterface`. |
 
-Keys variables
+Key variables
 | Variable name | Description |
 | ------------- | ------------- |
 | APP_CONTEXT | Android application context. |
 | SDK_API_KEY | Your own API key for the SDK. |
 | BITPLACES_ENDPOINT | Backend URL address which is used for networking communication. |
 
+//TODO: explain how to implement authenticator, fcmManager, etc.
 The process of initialization by using the builder. Here are a list of variables which are used below:
 * `authenticator` is an `OkHttp3 Authenticator` implementation
-* `accessTokenFlowable` is a `Flow<String?>` instance fetching an access token
+* `accessTokenFlowable` is a `Flow<String?>` instance fetching an access token //TODO review after RR-6341.
 * `geofenceEngagementAlerts` is a `NotificationProperties` instance describing which is related to a push notification configuration
 * `fcmManager` is a `PushNotificationProvider` implementation providing a notification manager
 * `notificationHelper` is a `NotificationHelper` implementation which helps to manage a notification
 * `geofenceDetector` is a `SspGeofenceDetector` implementation which handles geofence updates
-* `sspActManager` is a `SspActManager` instance communicating with `SspHttpClientInterface` implementation instance inside
+* `sspActManager` is a `SspActManager` instance communicating with `SspHttpClientInterface` implementation instance inside //TODO: provide link to wiki doc page
 
-Rxp sdk `rxpSdk` instance creation:
-```kotlin
-val rxpSdk = RxpSdk.Builder(APP_CONTEXT)
-   .authenticator(authenticator)
-   .accessTokenFlowable(accessTokenFlowable)
-   .notificationAlerts(geofenceEngagementAlerts)
-   .location(locationFlow)
-   .pushNotificationProvider(fcmManager)
-   .notificationHelper(notificationHelper)
-   .apiKey(SDK_API_KEY)
-   .endpoint(BITPLACES_ENDPOINT)
-   .geofenceDetector(geofenceDetector)
-   .sspActManager(sspActManager)
-   .build()
-```
+### Rxp SDK initialization[](#initialization)
 
-`LocationHelper` is a singleton `LocationUpdateListener` implementation which allows to handle location updates. `getInstance` method allows to get a synchronized instence of `LocationHelper` by using an application context. `observeLocationAsFlow()` is a custom extension where you can handle locations by using `LocationUpdateListener` interface implementation. A sample how it can be realized:
-```kotlin
-fun LocationHelper.observeLocationAsFlow() = callbackFlow {
-    // sending last known location
-    trySend(this@observeLocationAsFlow.lastKnownLocation)
+`RxpSdk` should be initialized in Android application class `onCreate()` method:
 
-    val listener = LocationUpdateListener { location ->
-        // location handle
-    }
-    this@observeLocationAsFlow.addLocationListener(listener)
+```java
+@Override 
+public void onCreate() {
+    super.onCreate();
+    RxpSdk rxpSdk = new RxpSdk.Builder(APP_CONTEXT) //TODO contract might change with RR-6341. Review this doc after the ticket is done.
+        .authenticator(authenticator)
+        .accessTokenFlowable(accessTokenFlowable) //TODO review after RR-6341.
+        .notificationAlerts(geofenceEngagementAlerts)
+        .location(locationFlow) //TODO review after RR-6341.
+        .pushNotificationProvider(fcmManager)
+        .notificationHelper(notificationHelper)
+        .apiKey(SDK_API_KEY)
+        .endpoint(BITPLACES_ENDPOINT)
+        .geofenceDetector(geofenceDetector)
+        .sspActManager(sspActManager)
+        .build()
 
-    // Remove callback when not used
-    awaitClose {
-        // Remove listeners
-        this@observeLocationAsFlow.removeLocationListener(listener)
-    }
+    RxpSdkProvider.INSTANCE.setSdk(rxpSdk);
 }
-
-val locationFlow = LocationHelper.getInstance(APP_CONTEXT).observeLocationAsFlow()
-```
-
-Initialization rxp sdk client by using `RxpSdkProvider` and `rxpSdk` instance:
-```kotlin
-RxpSdkProvider.sdk = rxpSdk
 ```
