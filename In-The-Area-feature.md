@@ -67,8 +67,8 @@ Here `sspActManager` is a `SspActManager` implementation.
 
 If you use `RxpSdk` with `Bitplaces` integration, do this:
 ```java
-APIResult<SliceOfMyAreaResponse> result = RXPClientProvider.client.getMyArea(yourLatitude, yourLongitude, yourDistance, 
-   CoordinateSystem.WGS84, yourFilter, yourLimit, yourOffset);
+APIResult<SliceOfMyAreaResponse> result = RXPClientProvider.client.getMyArea(yourLatitude, yourLongitude, 
+   yourDistance, CoordinateSystem.WGS84, yourFilter, yourLimit, yourOffset);
 ```
 
 If you are not using `RxpSdk`, here are instructions for our legacy implementation.
