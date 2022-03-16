@@ -88,4 +88,4 @@ sspActManager.getSspGeofenceEngagements(lastKnownLocation, CoordinateSystem.WGS8
       }
 })
 ```
-`locationHelper` is a `LocationUpdateListener` implementation
+`locationHelper` is a `LocationUpdateListener` implementation.
