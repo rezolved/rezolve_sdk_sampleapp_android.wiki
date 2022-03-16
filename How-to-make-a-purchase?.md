@@ -69,6 +69,16 @@ so in the example above it means:
 checkoutProduct.addConfigurableOption("color", 227);
 ```
 
+If `Product` has more than one configurable option, for example "size" and "color" it gets a little bit more complicated. For example, if you have created product "shoes" with sizes: "7 UK" and "8 UK" and colors: "red" and "blue" in reality you have 4 different products:
+- Shoes 7 UK, red
+- Shoes 8 UK, blue
+- Shoes 7 UK, red
+- Shoes 8 UK, blue
+
+These combinations can be looked up in `product.getOptionsAvailable();`.
+
+Each of these variants can have different price. Prices for each variant are provided in `product.getPriceOptions();`.
+
 ### Custom options[](#custom-options)
 Custom options don't affect the price. There are 3 types:
 - `dropdown` - user should select single value from possible values, similar to configurable product
