@@ -1,5 +1,16 @@
-## Products[](#products)
-### Simple product[](#simple-product)
+## Prerequisites[](#prerequisites)
+
+Buying products or carts requires payment module dependency:
+
+```java
+dependencies {
+    def rezolveSdkVersion = "3.2.0"
+    implementation "com.rezolve.sdk:payment-android:$rezolveSdkVersion"
+    // ...
+}
+```
+
+## Simple product[](#simple-product)
 
 There are couple steps required before we can checkout a `Product`. In the most simple form we create a `CheckoutProduct` object which allows us to make a request for payment and delivery options and then checkout and buy:
 
@@ -9,11 +20,56 @@ checkoutProduct.setId(product.getId());
 checkoutProduct.setQty(quantity);
 ```
 
-### Complex Product[](#complex-product)
+## Complex Product[](#complex-product)
 Product might have two types of options: configurable and custom. 
 
+### Configurable options[](#configurable-options)
 Configurable options like size or color are pre-determined, based on RCE Product setup. These options might affect price.
 
+```java
+List<Option> options = product.getOptions();
+
+Option option = options.get(0);
+
+String optionCode = option.getCode();
+String optionLabel = option.getLabel();
+List<OptionValue> values = option.getValues();
+```
+
+The payload for configurable options might look like this:
+
+```json
+"options": [
+        {
+            "code": "color",
+            "extra_info": "",
+            "label": "Color",
+            "values": [
+                {
+                    "label": "red",
+                    "value": "227"
+                },
+                {
+                    "label": "blue",
+                    "value": "228"
+                }
+            ]
+        }
+    ]
+```
+Which means you should present "Size" option to the user with possible values to select: "red" or "blue". If user selects "red" you should add it to the `CheckoutProduct` using:
+
+```java
+checkoutProduct.addConfigurableOption(code, value);
+```
+
+so in the example above it means:
+
+```java
+checkoutProduct.addConfigurableOption("color", 227);
+```
+
+### Custom options[](#custom-options)
 Custom options don't affect the price. There are 3 types:
 - `dropdown` - user should select single value from possible values, similar to configurable product
 - `date` - user should provide a date in "YYYY-MM-DD HH:mm:ss" format, for example "2022-02-28 00:00:00"
