@@ -60,64 +60,31 @@ final GeofenceManager geofenceManager = new GeofenceManager.Builder()
 registerGeofenceListener();
 locationProviderFused.start();
 geofenceManager.startGeofenceTracking();
-private void registerGeofenceListener() {
-        IntentFilter intentFilter = new IntentFilter();
-        intentFilter.addAction(ACTION_GEOFENCE_NOTIFICATION_DISPLAYED);
-        intentFilter.addAction(ACTION_GEOFENCE_NOTIFICATION_SELECTED);
-        registerReceiver(geofenceBroadcastReceiver, intentFilter);
+
+geofenceManager.addEngagementListener(list -> Log.d(TAG, "onGeolocationTriggeredEngagementUpdate: " + list));
+GeozoneNotificationCallbackHelper.getInstance().addCallback(new GeozoneNotificationCallback() {
+    @Override
+    public void onDisplayed(@NonNull String title, @NonNull String subtitle, @NonNull String engagementId, @NonNull String actId) {
+        Log.d(TAG, "onDisplayed: " + title + ", " + subtitle + ", " + engagementId + ", " + actId);
     }
-    BroadcastReceiver geofenceBroadcastReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            final String action = intent.getAction();
-            final String sender = intent.getStringExtra(KEY_SENDER_PACKAGE_NAME);
-            if(!context.getPackageName().equalsIgnoreCase(sender)) {
-                Log.d(TAG, "Ignoring intent from: " + sender +", expected: " + context.getPackageName());
-                return;
-            }
-            if(action != null) {
-                switch (action) {
-                    case ACTION_GEOFENCE_NOTIFICATION_DISPLAYED: {
-                        final String name = intent.getStringExtra(KEY_NAME);
-                        final String shortDescription = intent.getStringExtra(KEY_DESCRIPTION_SHORT);
-                        final String actId = intent.getStringExtra(KEY_ACT_ID);
-                        final SspObject sspObject = getSspObjectFromIntent(intent);
-                        Log.d(TAG, action + ": " + name + ", " + shortDescription + ", " + actId + ", " + sspObject);
-                        break;
-                    }
-                    case ACTION_GEOFENCE_NOTIFICATION_SELECTED: {
-                        final SspObject sspObject = getSspObjectFromIntent(intent);
-                        Log.d(TAG, action + ": " + sspObject);
-                        break;
-                    }
-                }
+
+    @Override
+    public void onError(@NonNull RezolveError error, @NonNull String engagementId) {
+
+    }
+
+    @Override
+    public boolean onSelected(@NonNull SspObject sspObject) {
+        Log.d(TAG, "onSelected: " + sspObject);
+        if (sspObject instanceof SspAct) {
+            SspAct act = (SspAct)sspObject;
+            if (act.getPageBuildingBlocks() != null && !act.getPageBuildingBlocks().isEmpty()) {
+                navigateToSspActView(act);
             }
         }
-        @Nullable
-        private SspObject getSspObjectFromIntent(@NonNull Intent intent) {
-            SspObject sspObject = null;
-            if(intent.hasExtra(KEY_SSP_ACT)) {
-                try {
-                    sspObject = SspAct.jsonToEntity(new JSONObject(intent.getStringExtra(KEY_SSP_ACT)));
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                }
-            } else if(intent.hasExtra(KEY_SSP_CATEGORY)) {
-                try {
-                    sspObject = SspCategory.jsonToEntity(new JSONObject(intent.getStringExtra(KEY_SSP_CATEGORY)));
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                }
-            } else if(intent.hasExtra(KEY_SSP_PRODUCT)) {
-                try {
-                    sspObject = SspProduct.jsonToEntity(new JSONObject(intent.getStringExtra(KEY_SSP_PRODUCT)));
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                }
-            }
-            return sspObject;
-        }
-    };
+        return false;
+    }
+});
 ```
 ## Handling detection and notification
 When a geofence is detected, notification is potentially shown, as long as it is not within a silent period from a previous detection.
