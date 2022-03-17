@@ -4,28 +4,6 @@ When the app is active, the SDK continuously samples the consumer's location, an
 
 ## Setup location detection
 This section describes how to set up your project to use the location features of the Rezolve SDK. 
-```Java
-// Taken from App.java in the Sample App project  
-
-// Set up a Notification Helper
-
-// Notes:
-// Geofence and Location Detection service share the same notification
-// See geofenceForegroundNotificationProperties to define the look of the notification
-// Foreground notification is required for the foreground service. 
-// This prevents the app from getting killed by the system. 
-
-NotificationHelper notificationHelper = new NotificationHelperImpl(this);
-Notification notification = notificationHelper.createNotification(
-    1,
-    getString(R.string.app_name),
-    null,
-    null,
-    null,
-    geofenceForegroundNotificationProperties
- );
-
-```
 
 ## Initializing location detection
 Initializing location detection requires setting up the SspActManager with appropriate settings.
