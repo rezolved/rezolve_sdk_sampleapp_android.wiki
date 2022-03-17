@@ -18,7 +18,7 @@ locationProviderFused.start();
 // Next, set up Geofence detection and Resolvers 
 
 // Set up SspActManager 
-SspActManager sspActManager = new SspActManager(httpClient);
+SspActManager sspActManager = new SspActManager(httpClient, rezolveSDK);
 
 // Set up Rezolve Configuration Builder (this also supports the image/audio Scanner function)
 new ResolverConfiguration.Builder(rezolveSDK)
@@ -30,7 +30,10 @@ new ResolverConfiguration.Builder(rezolveSDK)
 // Set up GeofenceMananger
 final GeofenceManager geofenceManager = new GeofenceManager.Builder()
     .sspActManager(sspActManager)
-    .engagementsUpdatePolicy(new EngagementsUpdatePolicy.Builder().build())
+    .engagementsUpdatePolicy(new EngagementsUpdatePolicy.Builder()
+        .silencePeriodMS(TimeUnit.MINUTES.toMillis(5))
+        .maxCacheTimeMS(TimeUnit.MINUTES.toMillis(5))
+        .build())
     .notificationChannelPropertiesList(geofenceLocationChannels)
     .engagementAlertNotification(geofenceAlertNotificationProperties)
     .context(this)
