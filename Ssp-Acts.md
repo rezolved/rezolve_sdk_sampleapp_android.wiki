@@ -43,7 +43,20 @@ class BlockWrapper {
 ```
 2. Create an adapter class to show the custom layout.
 3. List blocks In your fragment or activity class submit list of blocks to the adapter.
-4. Create layouts to present different types of blocks.
+4. Create layouts to present different types of blocks:
+PageBuildingBlock.getType() all available types:
+```Java
+Type.HEADER
+Type.PARAGRAPH
+Type.DIVIDER
+Type.IMAGE
+Type.VIDEO
+Type.DATE_FIELD
+Type.SELECT
+Type.TEXT_FIELD
+Type.COUPON
+Type.UNKNOWN
+```
 
 ## Act submission
 In order to post an act proceed by calling sspActManager's submitAnswer method, providing the act's id and act data in SspActSubmission format as parameters. Please note that any answers to relevant act questions are a part of the act data in SspActAnswer format.
