@@ -16,6 +16,36 @@ sspActManager.getAct(actId, 400, new SspGetActInterface() {
 });
 ```
 ## Presenting Act
+Before displaying sspAct, check the value of the field sspAct.getPageBuildingBlocks(). If it is not null and is not empty, it means that engagement owner has designed custom layout to present it. Here is how to handle it.
+1. Create helper data class that holds both block and answer (if applicable):
+```Java
+class BlockWrapper {
+    private final PageBuildingBlock pageBuildingBlock;
+    private String answerToDisplay;
+
+    public BlockWrapper(PageBuildingBlock pageBuildingBlock, String answerToDisplay){
+        this.pageBuildingBlock = pageBuildingBlock;
+        this.answerToDisplay = answerToDisplay;
+    }
+
+    public PageBuildingBlock getPageBuildingBlock() {
+        return pageBuildingBlock;
+    }
+
+    public String getAnswerToDisplay() {
+        return answerToDisplay;
+    }
+
+    public void setAnswerToDisplay(String answerToDisplay) {
+        this.answerToDisplay = answerToDisplay;
+    }
+}
+```
+2. Create an adapter class to show the custom layout.
+3. List blocks In your fragment or activity class submit list of blocks to the adapter:
+4. Create layouts to present different types of blocks:
+
+Create layouts to present different types of blocks. An example of each type is provided to the right. 
 
 ## Act submission
 In order to post an act proceed by calling sspActManager's submitAnswer method, providing the act's id and act data in SspActSubmission format as parameters. Please note that any answers to relevant act questions are a part of the act data in SspActAnswer format.
