@@ -59,8 +59,22 @@ Type.UNKNOWN
 ```
 
 ## Act submission
-In order to post an act proceed by calling sspActManager's submitAnswer method, providing the act's id and act data in SspActSubmission format as parameters. Please note that any answers to relevant act questions are a part of the act data in SspActAnswer format.
+In order to post an act proceed by calling sspActManager's submitAnswer method, providing the act's id and act data in SspActSubmission format as parameters. Please note that any answers to relevant act questions are a part of the act data in SspActAnswer format. To create SspActSubmission Builder have to be used.
 ```Java
+SspActSubmission sspActSubmission = new SspActSubmission.Builder()
+        .setUserId(String)
+        .setUserName(String)
+        .setEntityId(String)
+        .setServiceId(String)
+        .setAnswers(List<SspActAnswer>)
+        .setPersonTitle(String)
+        .setFirstName(String)
+        .setLastName(String)
+        .setEmail(String)
+        .setPhone(String)
+        .setLocation(RezolveLocation)
+        .build();
+
 sspActManager.submitAnswer(actId, sspActSubmission, new SspSubmitActDataInterface() {
     @Override
     public void onSubmitActDataSuccess(SspActSubmissionResponse sspActSubmissionResponse) {
