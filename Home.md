@@ -19,3 +19,5 @@ Rezolve brings the offline world and the digital world together beautifully. Our
 * [Adding phones, delivery and payment methods](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Adding-phones,-delivery-and-payment-methods)
 * [Mall tree. Getting merchants, categories and products](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Mall-tree.-Getting-merchants,-categories-and-products.)
 * [Scan module integration](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Scan-module-integration)
+* [Understanding Acts](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Ssp-Acts)
+* [Location Triggers (SSP)](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Location-Triggers-(SSP))
