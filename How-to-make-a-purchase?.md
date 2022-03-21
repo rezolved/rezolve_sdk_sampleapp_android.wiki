@@ -57,7 +57,7 @@ The payload for configurable options might look like this:
         }
     ]
 ```
-Which means you should present "Size" option to the user with possible values to select: "red" or "blue". If user selects "red" you should add it to the `CheckoutProduct` using:
+Which means you should present option label "Color" to the user with possible values to select: "red" or "blue". If user selects "red" you should add it to the `CheckoutProduct` using:
 
 ```java
 checkoutProduct.addConfigurableOption(code, value);
