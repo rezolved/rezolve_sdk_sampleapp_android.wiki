@@ -164,14 +164,17 @@ CheckoutBundleV2 checkoutBundleV2 = CheckoutBundleV2.createProductCheckoutBundle
                         merchantId,
                         paymentOption.getId(),
                         checkoutProduct,
-                        paymentMethod,
+                        supportedPaymentMethod,
                         deliveryUnit,
                         phoneId
 );
 
-RezolveSDK.peekInstance().getRezolveSession().getCheckoutManagerV2().checkoutProductOption(checkoutBundleV2, new CheckoutV2Callback() {
+CheckoutManagerV2 checkoutManagerV2 = RezolveSDK.peekInstance().getRezolveSession().getCheckoutManagerV2();
+
+checkoutManagerV2.checkoutProductOption(checkoutBundleV2, new CheckoutV2Callback() {
             @Override
             public void onProductOptionCheckoutSuccess(Order order) {
+                String orderId = order.getOrderId();
                 float finalPrice = order.getFinalPrice();
                 List<PriceBreakdown> priceBreakdowns = order.getBreakdowns();
             }
@@ -208,9 +211,87 @@ RezolveSDK.peekInstance().getRezolveSession().getCheckoutManagerV2().checkoutPro
 
 ## Buy[](#buy-product)
 
+If user decided to pay with credit card, create payment request. `PaymentCardId` was assigned to each payment card [created earlier](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Adding-phones,-delivery-and-payment-methods). `Cvv` security code will be encrypted before sending it to Rezolve backend. If user has selected other payment method, the `PaymentRequest` should be `null`.
+
+```java
+PaymentRequest paymentRequest = checkoutManagerV2.createPaymentRequest(paymentCardId, cvv);
+
+checkoutManagerV2.buyProduct(
+                paymentRequest,
+                checkoutBundleV2,
+                orderId,
+                rezolveLocation,
+                new CheckoutV2Callback() {
+                    @Override
+                    public void onProductOptionBuySuccess(OrderSummary orderSummary) {
+                        String orderId = orderSummary.getOrderId();
+                    }
+
+                    @Override
+                    public void onError(@NonNull RezolveError error) {
+                        
+                    }
+                }
+);
+```
+
+At this point the request to purchase a product was placed. But, since some of the payment methods are asynchonous, some require more interaction from the user (confirmation of 3ds payments, payments via external systems, etc) we advise to check the transaction status by requesting latest orders with `UserActivityManager`. **//TODO: add relevant link when RR-5765 is done**
+
 ## Add product to cart[](#cart)
 
+```java
+checkoutManagerV2.addProductToCart(checkoutProduct, merchantId, new AddProductToCartInterface() {
+            @Override
+            public void onAddProductsToCartSuccess(@NonNull CartDetails cartDetails) {
+                
+            }
+
+            @Override
+            public void onError(@NonNull RezolveError rezolveError) {
+
+            }
+        });
+```
+
 ### Get cart product[](#get-cart-product)
+
+Each `Merchant` will have separate cart. You can get list of carts with `getCarts` method:
+
+```java
+checkoutManagerV2.getCarts(new GetCartsInterface() {
+            @Override
+            public void onGetCartsSuccess(@NonNull List<CartDetails> list) {
+                CartDetails cartDetails = list.get(index);
+                String merchantId = cartDetails.getMerchantId();
+                List<CheckoutProduct> checkoutProducts = cartDetails.getProducts();
+            }
+
+            @Override
+            public void onError(@NonNull RezolveError rezolveError) {
+
+            }
+        });
+```
+
+If you want to get details of a product from the cart you can use `ProductManager.getCartProduct()` method:
+
+```java
+RezolveSDK.peekInstance().getRezolveSession().getProductManager().getCartProduct(
+                merchantId,
+                checkoutProduct.getId(),
+                new ProductCallback() {
+                    @Override
+                    public void onGetProductSuccess(Product product) {
+                        
+                    }
+
+                    @Override
+                    public void onError(@NonNull RezolveError error) {
+                        
+                    }
+                }
+);
+```
 
 ## Checkout cart[](#checkout-cart)
 
