@@ -295,4 +295,66 @@ RezolveSDK.peekInstance().getRezolveSession().getProductManager().getCartProduct
 
 ## Checkout cart[](#checkout-cart)
 
+Cart checkout wis very similar to product checkout, but instead of `CheckoutProduct` you need to provide `cartId`. First get payment and delivery options for your cart, then select relevant options and checkout cart:
+
+```java
+RezolveSDK.peekInstance().getRezolveSession().getPaymentOptionManager().getCartOptions(
+                merchantId,
+                cartId,
+                new PaymentOptionCallback() {
+                    @Override
+                    public void onCartOptionsSuccess(List<PaymentOption> paymentOptions) {
+                        PaymentOption paymentOption = paymentOptions.get(0);
+                    }
+
+                    @Override
+                    public void onError(@NonNull RezolveError error) {
+                        
+                    }
+                }
+        );
+
+CheckoutBundleV2 checkoutBundleV2 = CheckoutBundleV2.createCartCheckoutBundleV2(
+                merchantId,
+                paymentOption.getId(),
+                cartId,
+                phoneId,
+                supportedPaymentMethod,
+                deliveryUnit
+);
+
+checkoutManagerV2.checkoutCartOption(checkoutBundleV2, new CheckoutV2Callback() {
+            @Override
+            public void onCartOptionCheckoutSuccess(Order order) {
+                String orderId = order.getOrderId();
+            }
+
+            @Override
+            public void onError(@NonNull RezolveError error) {
+                
+            }
+        });
+```
+
 ## Buy cart[](#buy-cart)
+
+```java
+checkoutManagerV2.buyCart(
+                paymentRequest,
+                checkoutBundleV2,
+                orderId,
+                rezolveLocation,
+                new CheckoutV2Callback() {
+                    @Override
+                    public void onProductOptionBuySuccess(OrderSummary orderSummary) {
+                        
+                    }
+
+                    @Override
+                    public void onError(@NonNull RezolveError error) {
+                        
+                    }
+                }
+);
+```
+
