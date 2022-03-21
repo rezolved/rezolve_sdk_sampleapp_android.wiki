@@ -81,15 +81,130 @@ Each of these variants can have different price. Prices for each variant are pro
 
 ### Custom options[](#custom-options)
 Custom options don't affect the price. There are 3 types:
-- `dropdown` - user should select single value from possible values, similar to configurable product
+- `drop_down` - user should select single value from possible values, similar to configurable product
 - `date` - user should provide a date in "YYYY-MM-DD HH:mm:ss" format, for example "2022-02-28 00:00:00"
 - `field` - user can type their own text
 
+When user has selected custom option, you should provide it to the `CheckoutProduct` object:
 
+```java
+CustomConfigurableOption cco = new CustomConfigurableOption();
+cco.setOptionId(customOption.getOptionId());
+cco.setValue(selectedValue);
+
+checkoutProduct.addCustomConfigurableOption(product, cco);
+```
 
 ## Payment and delivery options[](#payment-and-delivery-options)
 
+Once you have your `CheckoutProduct` it's time to get delivery and payment methods.
+
+```java
+RezolveSDK.peekInstance().getRezolveSession().getPaymentOptionManager().getProductOptions(checkoutProduct, merchantId, new PaymentOptionCallback() {
+            @Override
+            public void onProductOptionsSuccess(PaymentOption paymentOption) {
+                List<SupportedDeliveryMethod> supportedDeliveryMethods = paymentOption.getSupportedDeliveryMethods();
+                List<SupportedPaymentMethod> supportedPaymentMethods = paymentOption.getSupportedPaymentMethods();
+            }
+
+            @Override
+            public void onError(@NonNull RezolveError error) {
+                
+            }
+});
+```
+
+First, let's talk about payment methods.
+
+```java
+SupportedPaymentMethod supportedPaymentMethod = supportedPaymentMethods.get(index);
+String type = supportedPaymentMethod.getType();
+```
+
+`type` parameter describes payment provider configured for certain `Merchant`. For some, multiple types are available. Some virtual products might be available for free and some stores might allow paying in cash with store pickup. In most basic scenario it will be simple credit card payment, but it can also contain external payment providers.
+
+When user has selected payment method you can display related delivery methods. Some methods are not possible with certain methods of payment. List of available delivery options for payment method are listed here:
+
+```java
+List<String> supportedDelivery = supportedPaymentMethod.getPaymentMethodData().getSupportedDelivery(); // 'flatrate' for delivery to certain address. 'storepickup' for pickup in store.
+```
+
+Sometimes, even though certain delivery method is enabled for payment provider, it might be possible for a Merchant to execute it. To check what delivery methods are available for a Merchant you can check `SupportedDeliveryMethod`'s carrier codes:
+
+```java
+SupportedDeliveryMethod supportedDeliveryMethod = supportedDeliveryMethods.get(index);
+ShippingMethod shippingMethod = supportedDeliveryMethod.getShippingMethod();
+String carrierCode = shippingMethod.getCarrierCode(); // 'flatrate' or 'storepickup'
+```
+
+If user has selected `flatrate` delivery they should now select one of their [previously created addresses](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Adding-phones,-delivery-and-payment-methods). With that you can create `DeliveryUnit` object required for checkout:
+
+```java
+DeliveryUnit deliveryUnit = new DeliveryUnit(supportedPaymentMethod, addressId);
+```
+
+If user has selected `storepickup` delivery you should display list of available stores, where user can pick up their order. Storedetails can be found here:
+
+```java
+StoreDetails storeDetails = supportedDeliveryMethod.getShippingDetails().getStoreDetails();
+```
+
+If user has selected a store, you should create `DeliveryUnit` with store id:
+
+```java
+DeliveryUnit deliveryUnit = new DeliveryUnit(supportedPaymentMethod, Integer.valueOf(shippingMethod.getExtensionAttributes().get(0).getValue()));
+```
+
 ## Checkout[](#checkout-product)
+
+To checkout product you need to create `CheckoutBundleV2` object:
+
+```java
+CheckoutBundleV2 checkoutBundleV2 = CheckoutBundleV2.createProductCheckoutBundleV2(
+                        merchantId,
+                        paymentOption.getId(),
+                        checkoutProduct,
+                        paymentMethod,
+                        deliveryUnit,
+                        phoneId
+);
+
+RezolveSDK.peekInstance().getRezolveSession().getCheckoutManagerV2().checkoutProductOption(checkoutBundleV2, new CheckoutV2Callback() {
+            @Override
+            public void onProductOptionCheckoutSuccess(Order order) {
+                float finalPrice = order.getFinalPrice();
+                List<PriceBreakdown> priceBreakdowns = order.getBreakdowns();
+            }
+
+            @Override
+            public void onError(@NonNull RezolveError error) {
+                
+            }
+});
+```
+
+`Order` object will contain final price and price breakdown, for example:
+
+```json
+"price_breakdown": [
+        {
+            "amount": 30,
+            "type": "unit"
+        },
+        {
+            "amount": 10,
+            "type": "shipping"
+        },
+        {
+            "amount": 0,
+            "type": "tax"
+        },
+        {
+            "amount": 0,
+            "type": "discount"
+        }
+    ]
+```
 
 ## Buy[](#buy-product)
 
