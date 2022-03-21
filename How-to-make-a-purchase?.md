@@ -358,3 +358,23 @@ checkoutManagerV2.buyCart(
 );
 ```
 
+## Abort purchase[](#abort-purchase)
+
+If payment method selected by the user requires additional steps, user might fail to complete the purchase. When you're notified of such event, use `abortPurchase` method to let Rezolve systems know that the payment has failed.
+
+```java
+checkoutManagerV2.abortPurchase(
+                orderId,
+                new CheckoutV2Callback() {
+                    @Override
+                    public void onPurchaseAbortSuccess() {
+                        
+                    }
+
+                    @Override
+                    public void onError(@NonNull RezolveError error) {
+                        
+                    }
+                }
+);
+```
