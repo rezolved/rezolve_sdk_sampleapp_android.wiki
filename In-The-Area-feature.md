@@ -3,45 +3,64 @@ The In The Area feature is an example of SDK capabilities presented in Shop Beau
 
 ## How it works[](#how-it-works)
 
-### Subscriptions
-All the work in InTheArea works with the help of subscriptions. Retrieving `Ssp` object details using `inTheAreaItem.id` can be achieved via `sspActManager.getResolveResponseFromEngagementId(...)`. Their usage and error handling:
+There are two possible implementations of this feature:
 
-```java
-sspActManager.getResolveResponseFromEngagementId(400, inTheAreaItem.id, new SspFromEngagementInterface {
-   @Override 
-   void onResponseFromEngagementSuccess(SspObject sspObject) {
-      // handle sspObject 
-   }
-   @Override 
-   void onError(RezolveError error) {
-      // error handle
-   }
-});
-```
-Here `sspActManager` is a `SspActManager` implementation.
+### RxpSdk[](#rxpsdk)
 
-If you use `RxpSdk` with `Bitplaces` integration, do this:
+If you use `RxpSdk` with `Bitplaces` integration, get list of nearby engagements using this request:
 ```java
-APIResult<SliceOfMyAreaResponse> result = RXPClientProvider.client.getMyArea(yourLatitude, yourLongitude, 
-   yourDistance, CoordinateSystem.WGS84, yourFilter, yourLimit, yourOffset);
+APIResult<SliceOfMyAreaResponse> result = RXPClientProvider.client.getMyArea(
+    latitude, 
+    longitude, 
+    distance, 
+    CoordinateSystem.WGS84, 
+    filter, 
+    limit, 
+    offset
+);
 ```
 
-If you are not using `RxpSdk`, here are instructions for our legacy implementation.
-Loading data can be achieved with the `sspActManager.getSspGeofenceEngagements(...)` method using the following parameters:
-```java
-LocationWrapper lastKnownLocation = locationHelper.getLastKnownLocation();
-sspActManager.getSspGeofenceEngagements(lastKnownLocation, CoordinateSystem.WGS84, yourGeolocationEngagementsRadius,
-   yourMinutesFurther, null, yourEgagementsItemLimit, yourOffset, new SspGeofenceEngagementsInterface {
-      @Override 
-      void onGetSspGeofenceEngagementsSuccess(EngagementResponse<GeolocationTriggeredEngagement> response) {
-         List<GeolocationTriggeredEngagement> list = response.sspEngagementsBundle.getData();
-      }
+### Legacy implementation[](#legacy)
 
-      @Override 
-      void onError(RezolveError error) {
-         // handle error 
-      }
-})
+Legacy implementation requires additional sdk module added to `build.gradle` dependencies:
+
+```gradle
+dependencies {
+   implementation "com.rezolve.sdk:old-ssp-android:${Versions.rezolveSdk}"
+}
 ```
-`locationHelper` is a `LocationUpdateListener` implementation.
 
+When the dependency is added and `SspActManager` is initialized (**TODO: Add link to docs with initialization**) you can get nearby engagements using this method:
+
+```java
+/**
+ * \brief Ssp method to get {@link GeolocationTriggeredEngagement} for specified location.
+ * \Geolocation engagements are returned in {@link SspGeofenceEngagementsInterface#onGetSspGeofenceEngagementsSuccess(EngagementResponse)} ()}
+ * <p>
+ * @param locationWrapper                          Specified location details
+ * @param resultCoordinateSystem                   The coordinate system name in which the result will be returned
+ * @param radiusInMeters                           Maximum distance from provided location to get the engagements from (in meters)
+ * @param minutesFurther                           Sets required validity period (in minutes) for engagements
+ * @param since                                    Engagements start date
+ * @param itemLimit                                Maximum number of items returned in response
+ * @param itemOffset                               Pagination offset
+ * @param geofenceEngagementsInterface             Callback interface
+ */
+sspActManager.getSspGeofenceEngagements(@NonNull LocationWrapper locationWrapper,
+                                        @NonNull CoordinateSystem resultCoordinateSystem,
+                                        int radiusInMeters,
+                                        long minutesFurther,
+                                        @Nullable String since,
+                                        int itemLimit,
+                                        int itemOffset,
+                                        @NonNull final ,
+                                        @NonNull final SspGeofenceEngagementsInterface geofenceEngagementsInterface);
+```
+
+The result returned in a callback will be:
+```java
+EngagementResponse<GeolocationTriggeredEngagement> geolocationTriggeredEngagement = result;
+List<GeolocationTriggeredEngagement> list = geolocationTriggeredEngagement.sspEngagementsBundle.getData();
+```
+
+From there, you need to build a screen that shows list of results and redirects user to an engagement page when user interacts with an item from the list.
