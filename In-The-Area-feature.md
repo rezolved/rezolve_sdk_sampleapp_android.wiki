@@ -1,56 +1,11 @@
-## Overview
-The In The Area feature allows you to see which engagements are in your area. To use the feature, you need to enable location tracking on your device through the app. After signing up, you will receive push notifications when the user's interests match. The interests can be selected by the user on the `Interests` screen or in the settings after the initial login. When a user clicks on the push notification, they are taken to a screen with the corresponding content.
+## Overview[](#overview)
+The In The Area feature is an example of SDK capabilities presented in Shop Beautiful app. It allows user to see nearby location engagements. To use the feature, you need to enable location tracking on your device.
 
-In addition to push notifications, users can click on an engagement item to open the `Area` and `Home` screens. On the `Area` screen, you can sort items by selecting `Relevant Content` or ``Everything``. An engagement element consists of custom settings on the web page, the same data as:
-* Title
-* Description
-* A distance from the current point to an engagement location
-
-## InTheArea work
-
-### Permissions
-Required `AndroidManifest` permissions:
-```xml
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-```
-
-Implement site runtime permission check. The check of granted site permissions can be performed:
-```java
-boolean gotMapCoarsePermission = 
-   PermissionChecker.checkSelfPermission(getContext(), Manifest.permission.ACCESS_COARSE_LOCATION) == PermissionChecker.PERMISSION_GRANTED;
-boolean gotMapFinePermission = 
-   PermissionChecker.checkSelfPermission(getContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PermissionChecker.PERMISSION_GRANTED;
-boolean locationPermissionGranted = gotMapCoarsePermission && gotMapFinePermission;
-```
-
-Permission check for the runtime location:
-```java
-if (locationPermissionGranted) {
-   boolean gpsProviderEnabled = locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
-   boolean networkProviderEnabled = locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER);
-   
-   if (!gpsProviderEnabled && !networkProviderEnabled) {
-      // request location permission 
-      startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
-   }
-} else {
-   // should keep checking back
-}
-```
-`locationManager` is an 'AndroidLocation' instance, [here](https://developer.android.com/reference/android/location/LocationManager) you can see how to implement it.
-
-Permission result from an activity:
-```java
-@Override 
-void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-   // handle permissions result
-   super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-}
-```
+## How it works[](#how-it-works)
 
 ### Subscriptions
 All the work in InTheArea works with the help of subscriptions. Retrieving `Ssp` object details using `inTheAreaItem.id` can be achieved via `sspActManager.getResolveResponseFromEngagementId(...)`. Their usage and error handling:
+
 ```java
 sspActManager.getResolveResponseFromEngagementId(400, inTheAreaItem.id, new SspFromEngagementInterface {
    @Override 
@@ -89,3 +44,4 @@ sspActManager.getSspGeofenceEngagements(lastKnownLocation, CoordinateSystem.WGS8
 })
 ```
 `locationHelper` is a `LocationUpdateListener` implementation.
+
