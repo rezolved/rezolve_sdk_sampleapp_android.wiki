@@ -7,6 +7,8 @@ There are two possible implementations of this feature:
 
 ### RxpSdk[](#rxpsdk)
 
+//TODO double check this, describe params, add explanation
+
 If you use `RxpSdk` with `Bitplaces` integration, get list of nearby engagements using this request:
 ```java
 APIResult<SliceOfMyAreaResponse> result = RXPClientProvider.client.getMyArea(
