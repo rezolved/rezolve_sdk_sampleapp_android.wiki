@@ -27,3 +27,33 @@ userActivityManager.getOrdersV3(new UserActivityCallback() {
     }
 }, from, to);
 ```
+`OrderDetails` fields:
+* **timestamp**: Order placement timestamp
+* **status**: Order's status.
+  Available order statuses:
+  * COMPLETED
+  * SUBMITTED
+  * CANCELED
+  * PROCESSING
+  * PENDING
+  * PRE_CANCELED
+  * UNKNOWN
+* **shippingMethod**: Order's shipping method.
+* **shippingAddressDetails**: Order's shipping address.
+* **pickupAddressDetails**: Order's pickup address.
+* **storeDetails**: Order's store details.
+* **price**: Order's price.
+* **phone**: Client's phone.
+* **partnerId**: Partner's Id.
+* **orderId**: Order's id.
+* **merchantPhone**: Merchant's phone.
+* **merchantName**: Merchant's name.
+* **merchantId**: Merchant's id.
+* **merchantEmail**: Merchant's email.
+* **firstName**: Client's first name. 
+* **lastName**: Client's last name.
+* **items**: 
+* **email**: Client's email.
+* **billingAddressDetails**: Client's billing address.
+* **paymentMethod**: Payment method used at order placement.
+*  **customPayload**: Additional data.
