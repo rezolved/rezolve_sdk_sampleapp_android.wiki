@@ -2,10 +2,7 @@ In order to present information about user's activities throughout the app, you 
 
 ## User Acitivity Manager
 The following features are available:
-* Get all available orders.
 * Get transaction history items for a time period.
-* Get transaction history items with the provided identifier.
-* Post a history item.
 > ℹ️ SDK related Managers like **UserActivityManager** are already initialised for the developer and available at `RezolveSession.getUserActivityManager()`
 
 
