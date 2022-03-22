@@ -6,8 +6,10 @@ The following features are available:
 * Get transaction history items for a time period.
 * Get transaction history items with the provided identifier.
 * Post a history item.
+> ℹ️ SDK related Managers like **UserActivityManager** are already initialised for the developer and available at `RezolveSession.getUserActivityManager()`
 
-## Get orders from server
+
+## Get transaction history items for a time period
 To fetch the list of orders from the server, call the `getOrdersV3` function.
 * Parameters
   * **userActivityInterface**: A callback when the task is completed.
