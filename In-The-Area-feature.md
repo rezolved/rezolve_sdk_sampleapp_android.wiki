@@ -7,20 +7,33 @@ There are two possible implementations of this feature:
 
 ### RxpSdk[](#rxpsdk)
 
-//TODO double check this, describe params, add explanation
+`RxpSdk` (Bitplaces) implementation requires additional sdk module added to `build.gradle` dependencies:
 
-If you use `RxpSdk` with `Bitplaces` integration, get list of nearby engagements using this request:
+```gradle
+dependencies {
+    implementation "com.rezolve.sdk:rxp-android:$rezolveSdkVersion"
+}
+```
+
+For details on `RxpSdk` integration click here. // TODO: Add link
+
+Use this request to get list of nearby engagements:
+
 ```java
 APIResult<SliceOfMyAreaResponse> result = RXPClientProvider.client.getMyArea(
-    latitude, 
-    longitude, 
-    distance, 
-    CoordinateSystem.WGS84, 
-    filter, 
-    limit, 
-    offset
+    float latitude, 
+    float longitude, 
+    long distance, 
+    CoordinateSystem coordinateSystem, 
+    String filter, // "ALL" for all nearby engagements, "MY" for engagements matching user's interests
+    long limit, 
+    long offset
 );
 ```
+
+//TODO: `SliceOfMyAreaResponse` is currently not available after adding `rxp-android` dependency. This needs fixing, otherwise sdk consumer will have problems with parsing the response.
+//TODO: filter should be an enum
+//TODO: explain how to get list of items from `SliceOfMyAreaResponse`
 
 ### Legacy implementation[](#legacy)
 
@@ -37,7 +50,7 @@ When the dependency is added and `SspActManager` is initialized (**TODO: Add lin
 ```java
 /**
  * \brief Ssp method to get {@link GeolocationTriggeredEngagement} for specified location.
- * \Geolocation engagements are returned in {@link SspGeofenceEngagementsInterface#onGetSspGeofenceEngagementsSuccess(EngagementResponse)} ()}
+ * \Geolocation engagements are returned in SspGeofenceEngagementsInterface#onGetSspGeofenceEngagementsSuccess(EngagementResponse)
  * <p>
  * @param locationWrapper                          Specified location details
  * @param resultCoordinateSystem                   The coordinate system name in which the result will be returned
