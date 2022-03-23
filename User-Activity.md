@@ -3,15 +3,15 @@ In order to present information about user's activities throughout the app, you 
 ## User Acitivity Manager
 The following features are available:
 * Get transaction history items for a time period.
-> ℹ️ SDK related Managers like **UserActivityManager** are already initialised for the developer and available at `RezolveSession.getUserActivityManager()`
+> ℹ️ After the session has been established SDK related Managers like **UserActivityManager** are already initialised for the developer and available at `RezolveSession.getUserActivityManager()`
 
 
 ## Get transaction history items for a time period
 To fetch the list of orders from the server, call the `getOrdersV3` function.
 * Parameters
   * **userActivityInterface**: A callback when the task is completed.
-  * **from**: Optional date for getting data from that date. 
-  * **to**: Optional date for getting data to that date.
+  * **from**: Optional date in `yyyy-MM-dd` format for getting data from that date. 
+  * **to**: Optional date in `yyyy-MM-dd` format for getting data to that date.
 
 Result will be an `OrderHistoryObject` in case of success, or an error if it failed. Use method `getOrders()` from `OrderHistoryObject` to get order details in format of `List<OrderDetails>`.
 ```Java
