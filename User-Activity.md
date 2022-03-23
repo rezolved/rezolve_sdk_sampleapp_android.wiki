@@ -1,12 +1,12 @@
 In order to present information about user's activities throughout the app, you will need to use the **Activity Manager**. It provides insights on purchase history, shipping method, delivery address, total product pricing, and other useful details. Your search criteria depends entirely on providing a Date object, so you can get history items based on specific timeframes.
 
-## User Acitivity Manager
+## User Acitivity Manager[](#user-activity-manager)
 The following features are available:
 * Get transaction history items for a time period.
 > ℹ️ After the session has been established SDK related Managers like **UserActivityManager** are already initialised for the developer and available at `RezolveSession.getUserActivityManager()`
 
 
-## Get transaction history items for a time period
+## Get transaction history items for a time period[](#transaction-history)
 To fetch the list of orders from the server, call the `getOrdersV3` function.
 * Parameters
   * **userActivityInterface**: A callback when the task is completed.
