@@ -32,7 +32,9 @@ APIResult<SliceOfMyAreaResponse> result = RXPClientProvider.client.getMyArea(
 ```
 
 //TODO: `SliceOfMyAreaResponse` is currently not available after adding `rxp-android` dependency. This needs fixing, otherwise sdk consumer will have problems with parsing the response.
+
 //TODO: filter should be an enum
+
 //TODO: explain how to get list of items from `SliceOfMyAreaResponse`
 
 ### Legacy implementation[](#legacy)
