@@ -25,3 +25,34 @@ RxpSdkProvider.sdk.runTagsListWorkerOnce();
 val tags = RXPDatabaseProvider.database.tagDAO().getTags();
 ```
 * By executing `RXPClientInterface.listTags()`
+```Java
+APIResult<List<Tag>> listTagsApiResult = RXPClientProvider.client.listTags();
+if (listTagsApiResult instanceof APIResult.Success){
+    List<Tag> tags = ((APIResult.Success<List<Tag>>) listTagsApiResult).getResult();
+} else {
+    //handle error
+}
+```
+
+## Updating Interest Tags
+The defining step that subscribes your audience into your established **Location Triggers** is updating the user's chosen **Interest Tags**, as seen on the following example:
+```Java
+//Any of this methods calls should trigger TagsUpdateWorker
+List<TagEntity> tags;
+RXPDatabaseProvider.database.tagDAO().updateTagsAndSetAllTagsWithStateUndefinedToDisabled(tags);
+State state;
+RXPDatabaseProvider.database.tagDAO().updateAllTagsToState(state);
+State withState;
+State toState;
+RXPDatabaseProvider.database.tagDAO().updateAllTagsWithStateToState(withState, toState)
+```
+or
+```Java
+List<Tag> tagsToUpdate;
+APIResult<List<Tag>> updateTagsApiResult = RXPClientProvider.client.updateTags(tagsToUpdate);
+if (updateTagsApiResult instanceof APIResult.Success){
+    //handle successful update
+} else {
+    //handle error
+}
+```
