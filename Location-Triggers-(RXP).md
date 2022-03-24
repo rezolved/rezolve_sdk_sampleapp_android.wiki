@@ -12,7 +12,6 @@ if (checkInApiResult instanceof APIResult.Success){
     //handle error
 }
 ```
-
 ## Getting available Interest Tags
 With the current user already in `check-in` state, as seen in the previous section, we can now fetch the state of the user's Interest Tags. An array of `RXPTag` models will be provided as a response to this request, indicating the following parameters for each item:
 * `tagId` A unique identifier for this item
@@ -51,6 +50,25 @@ or
 List<Tag> tagsToUpdate;
 APIResult<List<Tag>> updateTagsApiResult = RXPClientProvider.client.updateTags(tagsToUpdate);
 if (updateTagsApiResult instanceof APIResult.Success){
+    //handle successful update
+} else {
+    //handle error
+}
+```
+## Invoking Location Tracking
+After the user has identified to the backend service, and his/her **Interest Tags** are set, the last step would be to engage **Location Tracking**. 
+During RxpSdk initialization periodic and onLocationChanged `TrackingWorker` are set up. You can modify its behaviour by modifing `Checker.shouldProcessLocationUpdate` method and suppling it in `CheckerProvider`. It needs to be set after RxpSdk initialization.
+You can also send Your own updateTracking request
+```Java
+LocationWrapper locationWrapper;
+int radius;
+APIResult<Geofences> updateTrackingApiResult = RXPClientProvider.client.updateTracking(
+    (float) locationWrapper.getRezolveLocation().getLatitude(),
+    (float) locationWrapper.getRezolveLocation().getLongitude(),
+    radius,
+    CoordinateSystem.WGS84
+);
+if (updateTrackingApiResult instanceof APIResult.Success){
     //handle successful update
 } else {
     //handle error
