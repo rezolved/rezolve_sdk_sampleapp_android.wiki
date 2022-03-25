@@ -65,12 +65,12 @@ geofenceManager.addEngagementListener(list -> Log.d(TAG, "onGeolocationTriggered
 GeozoneNotificationCallbackHelper.getInstance().addCallback(new GeozoneNotificationCallback() {
     @Override
     public void onDisplayed(@NonNull String title, @NonNull String subtitle, @NonNull String engagementId, @NonNull String actId) {
-        Log.d(TAG, "onDisplayed: " + title + ", " + subtitle + ", " + engagementId + ", " + actId);
+        //Handle notification displayed event
     }
 
     @Override
     public void onError(@NonNull RezolveError error, @NonNull String engagementId) {
-
+        //Handle error
     }
 
     @Override
@@ -107,4 +107,28 @@ ACTION_GEOFENCE_NOTIFICATION_SELECTED:
 // The fetched ssp object has to be in an active state for notification to be shown. 
 // The SDK prevents showing duplicate notifications if the same geofence was detected 
 //   during the silent period defined in the EngagementsUpdatePolicy.
+```
+
+## Getting geofences 
+You can get directly information about nearby geofences by using `SspActManager.getSspGeofenceEngagements`
+
+```Java
+LocationWrapper locationWrapper;
+CoordinateSystem coordinateSystem;
+int radius;
+long minutesFurther;
+String since;
+int limit;
+int offset;
+sspActManager.getSspGeofenceEngagements(locationWrapper, coordinateSystem, radius, minutesFurther, since, limit, offset, new SspGeofenceEngagementsInterface() {
+    @Override
+    public void onGetSspGeofenceEngagementsSuccess(EngagementResponse<GeolocationTriggeredEngagement> engagementResponse) {
+        List<GeolocationTriggeredEngagement> geolocationTriggeredEngagements = engagementResponse.getSspEngagementsBundle().getData();
+    }
+
+    @Override
+    public void onError(@NonNull RezolveError rezolveError) {
+        //Handle error
+    }
+});
 ```
