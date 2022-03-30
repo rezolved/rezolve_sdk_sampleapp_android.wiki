@@ -56,15 +56,16 @@ if (updateTagsApiResult instanceof APIResult.Success){
 }
 ```
 ## Invoking Location Tracking
-After the user has identified to the backend service, and his/her **Interest Tags** are set, the last step would be to engage **Location Tracking**. 
+After the user has identified to the backend service, and their **Interest Tags** are set, the last step would be to engage **Location Tracking**. 
 During RxpSdk initialization periodic and onLocationChanged `TrackingWorker` are set up. You can modify its behaviour by modifing `Checker.shouldProcessLocationUpdate` method and suppling it in `CheckerProvider`. It needs to be set after RxpSdk initialization.
 You can also send Your own updateTracking request
 ```Java
-LocationWrapper locationWrapper;
+float latitude;
+float longitude;
 int radius;
 APIResult<Geofences> updateTrackingApiResult = RXPClientProvider.client.updateTracking(
-    (float) locationWrapper.getRezolveLocation().getLatitude(),
-    (float) locationWrapper.getRezolveLocation().getLongitude(),
+    latitude,
+    longitude,
     radius,
     CoordinateSystem.WGS84
 );
