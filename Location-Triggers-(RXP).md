@@ -34,18 +34,21 @@ if (listTagsApiResult instanceof APIResult.Success){
 ```
 
 ## Updating Interest Tags
-The defining step that subscribes your audience into your established **Location Triggers** is updating the user's chosen **Interest Tags**, as seen on the following example:
-```Java
-//Any of this methods calls should trigger TagsUpdateWorker
-List<TagEntity> tags;
-RXPDatabaseProvider.database.tagDAO().updateTagsAndSetAllTagsWithStateUndefinedToDisabled(tags);
-State state;
-RXPDatabaseProvider.database.tagDAO().updateAllTagsToState(state);
-State withState;
-State toState;
-RXPDatabaseProvider.database.tagDAO().updateAllTagsWithStateToState(withState, toState)
-```
-or
+The defining step that subscribes your audience into your established **Location Triggers** is updating the user's chosen **Interest Tags**, as seen on the following example. Any of this methods calls should trigger TagsUpdateWorker which is uploading Interest Tags from DB to API:
+* ```Java
+  List<TagEntity> tags;
+  RXPDatabaseProvider.database.tagDAO().updateTagsAndSetAllTagsWithStateUndefinedToDisabled(tags);
+  ```
+* ```Java
+  State state;
+  RXPDatabaseProvider.database.tagDAO().updateAllTagsToState(state);
+  ```
+* ```Java
+  State withState;
+  State toState;
+  RXPDatabaseProvider.database.tagDAO().updateAllTagsWithStateToState(withState, toState)
+  ```
+or by executing `RXPClientInterface.updateTags()`
 ```Java
 List<Tag> tagsToUpdate;
 APIResult<List<Tag>> updateTagsApiResult = RXPClientProvider.client.updateTags(tagsToUpdate);
