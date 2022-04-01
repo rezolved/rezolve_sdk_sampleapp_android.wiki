@@ -21,6 +21,7 @@ Rezolve brings the offline world and the digital world together beautifully. Our
 * [How to make a purchase?](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/How-to-make-a-purchase%3F)
 * [Scan module integration](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Scan-module-integration)
 * [Understanding Acts](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Ssp-Acts)
+* [RXP module integration](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Rxp-module-integration)
 * Location Triggers:
   * [SSP](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Location-Triggers-(SSP))
   * [RXP](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Location-Triggers-(RXP))
