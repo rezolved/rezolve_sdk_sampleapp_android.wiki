@@ -10,7 +10,7 @@
 ### Prerequisites[](#prerequisites)
 Consumer of `RxpSdk` needs to provide certain set of data in order to let Rezolve systems send push notifications.
 
-**TODO: What data are required?**
+**TODO: What data is required?**
 
 **TODO: How to provide them?**
 
