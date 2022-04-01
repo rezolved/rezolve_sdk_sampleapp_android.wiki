@@ -1,3 +1,44 @@
+## SspActManager[]#ssp-act-manager
+`SspActManager` is responsible for getting Acts by Act ID or Engagement ID. It is also used to submit answers to the Acts and getting historical submissions. To implement it you need `ssp-android` module dependency. If you're not using new `RxpSdk` you will also need legacy methods provided in `old-ssp-android` module.
+
+```gradle
+dependencies {
+   implementation "com.rezolve.sdk:ssp-android:$rezolveSdkVersion"
+   implementation "com.rezolve.sdk:old-ssp-android:$rezolveSdkVersion"
+}
+```
+
+`old-ssp-android` module provides extension of `SspActManager` class so if make sure you import it from correct package (`com.rezolve.sdk.ssp.managers.SspActManager` vs `com.rezolve.sdk.old_ssp.managers.SspActManager`). This extended manager provides `getSspGeofenceEngagements` method that allows to fetch nearby engagements.
+
+To initialize `SspActManager`:
+
+```java
+        AuthParams authParams = new AuthParams(
+                                    AUTH0_CLIENT_ID,
+                                    AUTH0_CLIENT_SECRET,
+                                    AUTH0_API_KEY,
+                                    AUTH0_AUDIENCE,
+                                    AUTH0_ENDPOINT,
+                                    SSP_ENGAGEMENT_ENDPOINT,
+                                    SSP_ACT_ENDPOINT
+                            );
+
+        HttpClientConfig httpConfig = new HttpClientConfig.Builder()
+                .connectTimeout(30, TimeUnit.SECONDS)
+                .readTimeout(30, TimeUnit.SECONDS)
+                .writeTimeout(30, TimeUnit.SECONDS)
+                .build();
+
+        HttpClientFactory httpClientFactory = new HttpClientFactory.Builder()
+                .setHttpClientConfig(httpConfig)
+                .setAuthParams(authParams)
+                .build();
+
+        SspHttpClient sspHttpClient = httpClientFactory.createHttpClient(SSP_ENDPOINT);
+
+        SspActManager sspActManager = new SspActManager(sspHttpClient, rezolveSDK);
+```
+
 ## Getting Act[](#getting-act)
 Getting acts is handled by `sspActManager` in the form of `SspAct` instances.
 
