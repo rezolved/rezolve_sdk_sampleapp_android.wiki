@@ -46,7 +46,7 @@ Key variables
 
 `RxpSdk` should be initialized in Android application class `onCreate()` method.
 
-Initialization of SspActManager was described [here](#https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Ssp-Acts#sspactmanager).
+Initialization of SspActManager was described [here](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Ssp-Acts#sspactmanager).
 
 ```java
 @Override 
