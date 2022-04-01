@@ -6,7 +6,8 @@ When the app is active, the SDK continuously samples the consumer's location, an
 This section describes how to set up your project to use the location features of the Rezolve SDK. 
 
 ## Initializing location detection
-Initializing location detection requires setting up the SspActManager with appropriate settings.
+Initializing location detection requires setting up the SspActManager with appropriate settings. Click [here](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Ssp-Acts#sspactmanager) for details.
+
 ```Java
 // Taken from App.java in the Sample App project 
 
@@ -38,6 +39,14 @@ final GeofenceManager geofenceManager = new GeofenceManager.Builder()
     .engagementAlertNotification(geofenceAlertNotificationProperties)
     .context(this)
     .build();
+```
+
+`GeofenceManager.Builder` also gives an option to provide custom `SspGeofenceDetector`. If you want to use default implementation, based on Google [Geofencing Client](#https://developers.google.com/android/reference/com/google/android/gms/location/GeofencingClient) simply add this dependency:
+
+```gradle
+dependencies {
+   implementation "com.rezolve.sdk:ssp-google-geofence:$rezolveSdkVersion"
+}
 ```
 
 ## Detecting geozones
