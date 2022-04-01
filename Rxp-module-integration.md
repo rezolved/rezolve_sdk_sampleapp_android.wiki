@@ -256,7 +256,6 @@ An example of RezolveSDK.AuthRequestProvider was described [here](https://github
 
 There are various providers of geofence detection. It's up to you to decide which one best suits your needs. The default implementation of `SspGeofenceDetector`, based on Google [Geofencing Client](#https://developers.google.com/android/reference/com/google/android/gms/location/GeofencingClient) was provided in `ssp-google-geofence` module.
 
-These dependencies are required by the Rxp module. They should be added in a project `build.gradle`:
 ```gradle
 dependencies {
    implementation "com.rezolve.sdk:ssp-google-geofence:$rezolveSdkVersion"
