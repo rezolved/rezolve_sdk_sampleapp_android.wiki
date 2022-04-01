@@ -12,7 +12,7 @@ Consumer of `RxpSdk` needs to provide certain set of data in order to let Rezolv
 
 **TODO: What data is required?**
 
-**TODO: How to provide them?**
+**TODO: How to provide it?**
 
 ### Dependencies[](#dependencies)
 These dependencies are required by the Rxp module. They should be added in a project `build.gradle`:
