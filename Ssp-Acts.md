@@ -1,4 +1,4 @@
-## SspActManager[]#ssp-act-manager
+## SspActManager[](#ssp-act-manager)
 `SspActManager` is responsible for getting Acts by Act ID or Engagement ID. It is also used to submit answers to the Acts and getting historical submissions. To implement it you need `ssp-android` module dependency. If you're not using new `RxpSdk` you will also need legacy methods provided in `old-ssp-android` module.
 
 ```gradle
