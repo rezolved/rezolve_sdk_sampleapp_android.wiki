@@ -31,7 +31,7 @@ Below the table describes `Rxp` interfaces are required to handle its state and 
 | NotificationProperties | Notification properties wrapper class which describes notification-related fields: `channelId`, `smallIcon`, `color`, `priority`, `defaults`, `vibrationPattern`, `sound`, `autoCancel`. |
 | PushNotificationProvider | Allows to manage and configure push notifications. |
 | NotificationHelper | Helper class to provide better control of notifications. |
-| SspGeofenceDetector | A geofence observable wrapper interface which allows to register/unregister `Geofence` instances, as well as `SspGeofenceMonitor` instances. |
+| SspGeofenceDetector | Abstraction class for geofence detector. |
 | SspActManager | A manager class that handles Rxp backend communication. |
 
 
@@ -46,9 +46,7 @@ Key variables
 
 `RxpSdk` should be initialized in Android application class `onCreate()` method.
 
-**TODO: Link to page that explains SspActManager intialization, functionality and usage.**
-
-**TODO: Link to page that explains SspGeofenceDetector**
+Initialization of SspActManager was described [here](#https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Ssp-Acts#sspactmanager).
 
 ```java
 @Override 
@@ -252,4 +250,23 @@ An example of RezolveSDK.AuthRequestProvider was described [here](https://github
                 return if (response == null) 0 else 1 + responseCount(response.priorResponse)
             }
         }
+```
+
+### SspGeofenceDetector[](#geofence-detector)
+
+There are various providers of geofence detection. It's up to you to decide which one best suits your needs. The default implementation of `SspGeofenceDetector`, based on Google [Geofencing Client](#https://developers.google.com/android/reference/com/google/android/gms/location/GeofencingClient) was provided in `ssp-google-geofence` module.
+
+These dependencies are required by the Rxp module. They should be added in a project `build.gradle`:
+```gradle
+dependencies {
+   implementation "com.rezolve.sdk:ssp-google-geofence:$rezolveSdkVersion"
+}
+```
+
+If you choose to use it, use provided Builder class to create an instance:
+
+```kotlin
+val geofenceDetector = GoogleGeofenceDetector.Builder()
+                .transitionTypes(GoogleGeofenceDetector.TRANSITION_TYPE_ENTER or GoogleGeofenceDetector.TRANSITION_TYPE_EXIT)
+                .build(context)
 ```
