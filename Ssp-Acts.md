@@ -16,7 +16,7 @@ sspActManager.getAct(actId, 400, new SspGetActInterface() {
 });
 ```
 ## Presenting Act[](#presenting-act)
-Sample implementation can be found [here](#https://github.com/rezolved/rezolve_sdk_sampleapp_android/tree/develop/app/src/main/java/com/rezolve/sdk_sample/sspact)
+Sample implementation can be found [here](https://github.com/rezolved/rezolve_sdk_sampleapp_android/tree/develop/app/src/main/java/com/rezolve/sdk_sample/sspact)
 
 Before displaying sspAct, check the value of the field `sspAct.getPageBuildingBlocks()`. If it is not null and is not empty, it means that engagement owner has designed custom layout to present it. Here is how to handle it.
 1. Create helper data class that holds both block and answer (if applicable):
