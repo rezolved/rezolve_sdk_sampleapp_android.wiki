@@ -9,7 +9,9 @@
 
 ### Prerequisites[](#prerequisites)
 Consumer of `RxpSdk` needs to provide certain set of data in order to let Rezolve systems send push notifications.
+
 **TODO: What data are required?**
+
 **TODO: How to provide them?**
 
 ### Dependencies[](#dependencies)
@@ -32,6 +34,7 @@ Below the table describes `Rxp` interfaces are required to handle its state and 
 | SspGeofenceDetector | A geofence observable wrapper interface which allows to register/unregister `Geofence` instances, as well as `SspGeofenceMonitor` instances. |
 | SspActManager | A manager class that handles Rxp backend communication. |
 
+
 Key variables
 | Variable name | Description |
 | ------------- | ------------- |
@@ -42,7 +45,9 @@ Key variables
 ### Rxp SDK initialization[](#initialization)
 
 `RxpSdk` should be initialized in Android application class `onCreate()` method.
+
 **TODO: Link to page that explains SspActManager intialization, functionality and usage.**
+
 **TODO: Link to page that explains SspGeofenceDetector**
 
 ```java
