@@ -8,11 +8,9 @@
 * and others
 
 ### Prerequisites[](#prerequisites)
-Consumer of `RxpSdk` needs to provide certain set of data in order to let Rezolve systems send push notifications.
+Bitplaces uses Firebase Cloud Messaging to send push notifications to users' devices.
 
-**TODO: What data is required?**
-
-**TODO: How to provide it?**
+Consumer of `RxpSdk` needs to provide Firebase Server Key in order to let Rezolve systems send push notifications. Please get in touch with your Rezolve contact in order to do so.
 
 ### Dependencies[](#dependencies)
 These dependencies are required by the Rxp module. They should be added in a project `build.gradle`:
