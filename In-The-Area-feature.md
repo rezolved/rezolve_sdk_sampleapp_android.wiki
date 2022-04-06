@@ -19,21 +19,19 @@ For details on `RxpSdk` integration click here. // TODO: Add link
 
 Use this request to get list of nearby engagements:
 
-```java
+```Java
 APIResult<SliceOfMyAreaResponse> result = RXPClientProvider.client.getMyArea(
     float latitude, 
     float longitude, 
     long distance, 
     CoordinateSystem coordinateSystem, 
-    String filter, // "ALL" for all nearby engagements, "MY" for engagements matching user's interests
+    MyAreaFilter filter, // MyAreaFilter.ALL for all nearby engagements, MyAreaFilter.MY for engagements matching user's interests
     long limit, 
     long offset
 );
 ```
 
 //TODO: `SliceOfMyAreaResponse` is currently not available after adding `rxp-android` dependency. This needs fixing, otherwise sdk consumer will have problems with parsing the response.
-
-//TODO: filter should be an enum
 
 //TODO: explain how to get list of items from `SliceOfMyAreaResponse`
 
