@@ -15,7 +15,7 @@ dependencies {
 }
 ```
 
-For details on `RxpSdk` integration click here. // TODO: Add link
+For details on `RxpSdk` integration [click here](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Rxp-module-integration).
 
 Use this request to get list of nearby engagements:
 
