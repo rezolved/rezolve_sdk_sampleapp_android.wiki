@@ -20,6 +20,7 @@ Rezolve brings the offline world and the digital world together beautifully. Our
 * [Mall tree. Getting merchants, categories and products](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Mall-tree.-Getting-merchants,-categories-and-products.)
 * [How to make a purchase?](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/How-to-make-a-purchase%3F)
 * [Scan module integration](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Scan-module-integration)
+* [In The Area feature](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/In-The-Area-feature)
 * [Understanding Acts](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Ssp-Acts)
 * [RXP module integration](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Rxp-module-integration)
 * Location Triggers:
