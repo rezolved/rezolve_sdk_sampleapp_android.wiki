@@ -29,11 +29,21 @@ APIResult<SliceOfMyAreaResponse> result = RXPClientProvider.client.getMyArea(
     long limit, 
     long offset
 );
+if(result instanceof APIResult.Success){
+    SliceOfMyAreaResponse successResult = ((APIResult.Success<SliceOfMyAreaResponse>) result).getResult();
+    for(MyAreaResponse myAreaResponse : successResult.getData()){
+        String content = myAreaResponse.getContent();
+        long distance = myAreaResponse.getDistance();
+        String engagementId = myAreaResponse.getEngagementId();
+        long id = myAreaResponse.getId();
+        Coordinates location = myAreaResponse.getLocation();
+        String thumbnailUrl = myAreaResponse.getThumbnailUrl();
+        String title = myAreaResponse.getTitle();
+    }
+} else {
+    //Handle error response
+}
 ```
-
-//TODO: `SliceOfMyAreaResponse` is currently not available after adding `rxp-android` dependency. This needs fixing, otherwise sdk consumer will have problems with parsing the response.
-
-//TODO: explain how to get list of items from `SliceOfMyAreaResponse`
 
 ### Legacy implementation[](#legacy)
 
