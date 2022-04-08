@@ -1,3 +1,4 @@
+* [Home](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki)
 * [Introduction](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Introduction)
 * [JWT Authentication](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/JWT-Authentication)
 * [Getting Started](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Getting-Started)
