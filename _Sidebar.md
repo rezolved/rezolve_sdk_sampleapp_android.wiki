@@ -15,3 +15,4 @@
   * [SSP](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Location-Triggers-(SSP))
   * [RXP](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Location-Triggers-(RXP))
 * [User Activity](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/User-Activity)
+* [Guest browsing](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Guest-Login)
