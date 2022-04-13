@@ -1,3 +1,5 @@
+User can browse the app/use endpoints from Rezolve API without fully signing up and signing in. To achive that guest register and login are used. For all the other api calls entityId(sdkEntity) is needed. It can be aquired by registering guest user which will return the sdkEntity in response
+
 ## Guest User Registration
 * You can use RuaManager (currently in V2 RuaManager - needs to be moved to SDK RuaManager)
 ```Java
@@ -52,6 +54,8 @@ Responses:
 ```
 
 ## Guest User Login
+Apart from registering also login is needed to get authorization token which is returned on succesful login.
+
 * You can use RuaManager (currently in V2 RuaManager - needs to be moved to SDK RuaManager)
 ```Java
 ruaManager.guestLogin(entityID, new RuaGuestLoginCallback() {
@@ -106,6 +110,7 @@ Responses:
   "timezone": "GMT"
 }
 ```
+Authorization token is returned in response header - "Authorization"
 
 ## Guest User Upgrade
 ```Java
