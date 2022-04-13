@@ -17,8 +17,6 @@ ruaManager.guestRegister(new RuaGuestRegisterCallback() {
 ```js
 POST: https://core.sbx.eu.rezolve.com/api/v2/authentication/register/guest
 -H content-type: application/json
--H x-rezolve-partner-apikey: your-api-key
--H authorization: Bearer signed-jwt
 -d {
 }
 
@@ -72,7 +70,6 @@ ruaManager.guestLogin(entityID, new RuaGuestLoginCallback() {
 ```js
 POST: https://core.sbx.eu.rezolve.com/api/v2/authentication/login/guest
 -H content-type: application/json
--H x-rezolve-partner-apikey: your-api-key
 -H authorization: Bearer signed-jwt
 -d {
     "deviceId": deviceId,
