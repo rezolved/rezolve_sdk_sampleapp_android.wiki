@@ -4,7 +4,7 @@
 ruaManager.guestRegister(new RuaGuestRegisterCallback() {
     @Override
     public void onGuestRegisterSuccess(@NonNull UserResponse userResponse) {
-
+        userResponse.getSdkEntity();
     }
 
     @Override
@@ -56,8 +56,8 @@ Responses:
 ```Java
 ruaManager.guestLogin(entityID, new RuaGuestLoginCallback() {
     @Override
-    public void onGuestLoginSuccess(@NonNull UserResponse userResponse, @NonNull String s) {
-
+    public void onGuestLoginSuccess(@NonNull UserResponse userResponse, @NonNull String authToken) {
+        userResponse.getSdkEntity();
     }
 
     @Override
