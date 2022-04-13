@@ -24,10 +24,32 @@ POST: https://core.sbx.eu.rezolve.com/api/v2/authentication/register/guest
 
 Responses:
 
-201 OK
+200 OK
 {
-  "partner_id": "4",
-  "entity_id": "d89d-d34fd-fddf45g8xc7-x8c7fddg"
+  "id": 100,
+  "username": "ab0ed6e0-1022-4c47-83e9-d69af0311540",
+  "firstName": null,
+  "lastName": null,
+  "email": "",
+  "phone": "",
+  "language": "en",
+  "sdkEntity": "ab0ed6e0-1022-4c47-83e9-d69af0311540",
+  "sdkPartner": "2",
+  "createdAt": "2022-04-13T12:26:48.418",
+  "updatedAt": "2022-04-13T12:26:48.418",
+  "enabled": true,
+  "partnerId": "2",
+  "timesLoggedIn": null,
+  "roles": [
+    {
+      "role": "ROLE_USER"
+    }
+  ],
+  "guest": true,
+  "accountNonExpired": true,
+  "accountNonLocked": true,
+  "credentialsNonExpired": true,
+  "timezone": "GMT"
 }
 ```
 
@@ -59,10 +81,32 @@ POST: https://core.sbx.eu.rezolve.com/api/v2/authentication/login/guest
 
 Responses:
 
-201 OK
+200 OK
 {
-  "partner_id": "4",
-  "entity_id": "d89d-d34fd-fddf45g8xc7-x8c7fddg"
+  "id": 100,
+  "username": "ab0ed6e0-1022-4c47-83e9-d69af0311540",
+  "firstName": null,
+  "lastName": null,
+  "email": "",
+  "phone": "",
+  "language": "en",
+  "sdkEntity": "ab0ed6e0-1022-4c47-83e9-d69af0311540",
+  "sdkPartner": "2",
+  "createdAt": "2022-04-13T12:26:48.418",
+  "updatedAt": "2022-04-13T12:26:48.418",
+  "enabled": true,
+  "partnerId": "2",
+  "timesLoggedIn": 1,
+  "roles": [
+    {
+      "role": "ROLE_USER"
+    }
+  ],
+  "guest": true,
+  "accountNonExpired": true,
+  "credentialsNonExpired": true,
+  "accountNonLocked": true,
+  "timezone": "GMT"
 }
 ```
 
