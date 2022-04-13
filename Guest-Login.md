@@ -111,7 +111,3 @@ Responses:
 }
 ```
 Authorization token is returned in response header - "Authorization"
-
-## Guest User Upgrade
-```Java
-```
