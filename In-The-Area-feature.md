@@ -55,7 +55,7 @@ dependencies {
 }
 ```
 
-When the dependency is added and `SspActManager` is initialized (**TODO: Add link to docs with initialization**) you can get nearby engagements using this method:
+When the dependency is added and `SspActManager` is [initialized](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Rxp-module-integration#rxp-sdk-initialization) you can get nearby engagements using this method:
 
 ```java
 /**
