@@ -6,7 +6,7 @@ When the app is active, the SDK continuously samples the consumer's location, an
 This section describes how to set up your project to use the location features of the Rezolve SDK. 
 
 ## Initializing location detection
-Initializing location detection requires setting up the SspActManager with appropriate settings. Click [here](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Ssp-Acts#sspactmanager) for details.
+Initializing location detection requires setting up the SspActManager with appropriate settings. Click [here](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Understanding-Acts#sspactmanager) for details.
 
 ```Java
 // Taken from App.java in the Sample App project 
