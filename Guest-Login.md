@@ -1,21 +1,7 @@
 User can browse the app/use endpoints from Rezolve API without fully signing up and signing in. To achive that guest register and login are used. For all the other api calls entityId(sdkEntity) is needed. It can be aquired by registering guest user which will return the sdkEntity in response
 
 ## Guest User Registration
-* You can use RuaManager (currently in V2 RuaManager - needs to be moved to SDK RuaManager)
-```Java
-ruaManager.guestRegister(new RuaGuestRegisterCallback() {
-    @Override
-    public void onGuestRegisterSuccess(@NonNull UserResponse userResponse) {
-        userResponse.getSdkEntity();
-    }
-
-    @Override
-    public void onError(@NonNull RezolveError rezolveError) {
-        //Handle error
-    }
-});
-```
-* or You can call the endpoint directly
+To register a guest user You can call this endpoint:
 ```js
 POST: https://core.sbx.eu.rezolve.com/api/v2/authentication/register/guest
 -H content-type: application/json
@@ -55,22 +41,7 @@ Responses:
 
 ## Guest User Login
 Apart from registering also login is needed to get authorization token which is returned on succesful login.
-
-* You can use RuaManager (currently in V2 RuaManager - needs to be moved to SDK RuaManager)
-```Java
-ruaManager.guestLogin(entityID, new RuaGuestLoginCallback() {
-    @Override
-    public void onGuestLoginSuccess(@NonNull UserResponse userResponse, @NonNull String authToken) {
-        userResponse.getSdkEntity();
-    }
-
-    @Override
-    public void onError(@NonNull RezolveError rezolveError) {
-        //Handle error
-    }
-});
-```
-* or You can call the endpoint directly
+To do so You need to call this endpoint:
 ```js
 POST: https://core.sbx.eu.rezolve.com/api/v2/authentication/login/guest
 -H content-type: application/json
