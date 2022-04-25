@@ -8,7 +8,7 @@
 * and others
 
 ### Prerequisites[](#prerequisites)
-Bitplaces uses Firebase Cloud Messaging to send push notifications to users' devices.
+Smart Triggers uses Firebase Cloud Messaging to send push notifications to users' devices.
 
 Consumer of `RxpSdk` needs to provide Firebase Server Key in order to let Rezolve systems send push notifications. Please get in touch with your Rezolve contact in order to do so.
 
@@ -38,7 +38,7 @@ Key variables
 | ------------- | ------------- |
 | APP_CONTEXT | Android application context |
 | SDK_API_KEY | Rezolve SDK Api Key |
-| BITPLACES_ENDPOINT | Backend URL address which is used for networking communication |
+| SMART_TRIGGERS_ENDPOINT | Backend URL address which is used for networking communication |
 
 ### Rxp SDK initialization[](#initialization)
 
@@ -107,7 +107,7 @@ fun initRxpSdk() {
             .pushNotificationProvider(pushNotificationProvider)
             .notificationHelper(notificationHelper) // you can use NotificationHelperImpl(APP_CONTEXT) or provide your own implementation
             .apiKey(SDK_API_KEY)
-            .endpoint(BITPLACES_ENDPOINT)
+            .endpoint(SMART_TRIGGERS_ENDPOINT)
             .geofenceDetector(geofenceDetector)
             .sspActManager(sspActManager)
             .build()
