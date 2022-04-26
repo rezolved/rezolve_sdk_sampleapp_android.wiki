@@ -4,7 +4,7 @@ When the app is active, the SDK continuously samples the consumer's location, an
 
 ## Setup location detection
 This section describes how to set up your project to use the location features of the Rezolve SDK. 
-You need this dependency in Your gradle to use SSP Location Triggers
+In addition to dependencies listed [here](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Getting-Started) you will also need to add this dependency in Your gradle config to use SSP Location Triggers
 ```Gradle
 dependencies {
     def rezolveSdkVersion = "3.2.0"
