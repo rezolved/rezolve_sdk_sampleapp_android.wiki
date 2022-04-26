@@ -82,3 +82,25 @@ Responses:
 }
 ```
 Authorization token is returned in response header - "Authorization"
+
+## Upgrade to standard user
+When user want to register as normal user You should upgrade the guest user to normal by calling this endpoint with the entityId returned by guest register:
+
+```js
+PUT: https://core.sbx.eu.rezolve.com/api/v2/authentication/register/guest
+-H content-type: application/json
+-H authorization: Bearer signed-jwt
+-d {
+    "phone": phone,
+    "entityId": entityId,
+    "email": email
+}
+
+Responses:
+
+201 OK
+{
+  "partner_id": "4",
+  "entity_id": "d89d-d34fd-fddf45g8xc7-x8c7fddg"
+}
+```
