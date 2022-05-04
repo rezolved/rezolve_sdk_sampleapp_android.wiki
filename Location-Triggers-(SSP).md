@@ -129,7 +129,7 @@ ACTION_GEOFENCE_NOTIFICATION_SELECTED:
 ### Notification handling
 By default the shown notification is presented with a notification. If You want to handle it in a different way or to filter it somehow You need to pass `EngagementEventListener` to `GeofenceManager.Builder()`:
 
-```
+```Java
 GeofenceManager.Builder builder;
 builder.engagementEventListener(sspObject -> {
     //Your event handling/filtering
