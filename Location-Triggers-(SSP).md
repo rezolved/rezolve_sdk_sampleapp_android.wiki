@@ -126,6 +126,16 @@ ACTION_GEOFENCE_NOTIFICATION_SELECTED:
 //   during the silent period defined in the EngagementsUpdatePolicy.
 ```
 
+### Notification handling
+By default the shown notification is presented with a notification. If You want to handle it in a different way or to filter it somehow You need to pass `EngagementEventListener` to `GeofenceManager.Builder()`:
+
+```
+GeofenceManager.Builder builder;
+builder.engagementEventListener(sspObject -> {
+    //Your event handling/filtering
+});
+```
+When `EngagementEventListener` is set default behaviour (showing notification) is disabled so only Your listener gets triggered
 ## Getting geofences 
 You can get directly information about nearby geofences by using `SspActManager.getSspGeofenceEngagements`
 
