@@ -1,7 +1,7 @@
 User can browse the app/use endpoints from Rezolve API without fully signing up and signing in. To achive that guest register and login are used. For all the other api calls entityId(sdkEntity) is needed. It can be aquired by registering guest user which will return the sdkEntity in response
 
 ## Guest User Registration
-To register a guest user You can call this endpoint:
+To register a guest user you can call this endpoint:
 ```js
 POST: https://core.sbx.eu.rezolve.com/api/v2/authentication/register/guest
 -H content-type: application/json
@@ -41,7 +41,7 @@ Responses:
 
 ## Guest User Login
 Apart from registering also login is needed to get authorization token which is returned on succesful login.
-To do so You need to call this endpoint:
+To do so you need to call this endpoint:
 ```js
 POST: https://core.sbx.eu.rezolve.com/api/v2/authentication/login/guest
 -H content-type: application/json
@@ -84,7 +84,7 @@ Responses:
 Authorization token is returned in response header - "Authorization"
 
 ## Upgrade to standard user
-When user want to register as normal user You should upgrade the guest user to normal by calling this endpoint with the entityId returned by guest register:
+When user want to register as normal user you should upgrade the guest user to normal by calling this endpoint with the entityId returned by guest register:
 
 ```js
 PUT: https://core.sbx.eu.rezolve.com/api/v2/authentication/register/guest
