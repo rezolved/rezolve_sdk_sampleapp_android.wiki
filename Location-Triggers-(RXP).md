@@ -2,7 +2,7 @@ One of the most powerful tools you can take advantage of with **Rezolve Insideâ„
 
 ## Initialising
 The entry point of **Location Triggers** is run once, in order to inform the backend about the user's essential information - it is done automatically after **RxpSDK** is initialized (More on RxpSdk here[Add link]).
-You can run checkIn Yourself by using
+You can run checkIn yourself by using
 ```Java
 APIResult<String> checkInApiResult = RXPClientProvider.client.checkIn(pushToken);
 if (checkInApiResult instanceof APIResult.Success){
@@ -61,7 +61,7 @@ if (updateTagsApiResult instanceof APIResult.Success){
 ## Invoking Location Tracking
 After the user has identified to the backend service, and their **Interest Tags** are set, the last step would be to engage **Location Tracking**. 
 During RxpSdk initialization periodic and onLocationChanged `TrackingWorker` are set up. You can modify its behaviour by modifing `Checker.shouldProcessLocationUpdate` method and supplying it in `CheckerProvider`. It needs to be set after RxpSdk initialization.
-You can also send Your own updateTracking request
+You can also send your own updateTracking request
 ```Java
 float latitude;
 float longitude;
