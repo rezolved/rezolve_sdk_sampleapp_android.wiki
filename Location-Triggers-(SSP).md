@@ -4,7 +4,7 @@ When the app is active, the SDK continuously samples the consumer's location, an
 
 ## Setup location detection
 This section describes how to set up your project to use the location features of the Rezolve SDK. 
-In addition to dependencies listed [here](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Getting-Started) you will also need to add this dependency in Your gradle config to use SSP Location Triggers
+In addition to dependencies listed [here](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Getting-Started) you will also need to add this dependency in your gradle config to use SSP Location Triggers
 ```Gradle
 dependencies {
     def rezolveSdkVersion = "3.2.0"
@@ -127,7 +127,7 @@ ACTION_GEOFENCE_NOTIFICATION_SELECTED:
 ```
 
 ### Notification handling
-By default the shown notification is presented with a notification. If You want to handle it in a different way or to filter it somehow You need to pass `EngagementEventListener` to `GeofenceManager.Builder()`:
+By default the shown geofence notification is presented with a system notification. If you want to handle it in a different way or to filter it somehow you need to pass `EngagementEventListener` to `GeofenceManager.Builder()`:
 
 ```Java
 GeofenceManager.Builder builder;
@@ -135,7 +135,7 @@ builder.engagementEventListener(sspObject -> {
     //Your event handling/filtering
 });
 ```
-When `EngagementEventListener` is set default behaviour (showing notification) is disabled so only Your listener gets triggered
+When `EngagementEventListener` is set default behaviour (showing notification) is disabled so only your listener gets triggered
 ## Getting geofences 
 You can get directly information about nearby geofences by using `SspActManager.getSspGeofenceEngagements`
 
