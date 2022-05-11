@@ -1,7 +1,7 @@
 One of the most powerful tools you can take advantage of with **Rezolve Inside™ SDK** is **Location Triggers**. It keeps a reference of the user's location, and through a decision making mechanism it sends unobtrusive **Push Notifications** at the right time, thus enticing customers into an action when it is deemed proper.
 
 ## Initialising
-The entry point of **Location Triggers** is run once, in order to inform the backend about the user's essential information - it is done automatically after **RxpSDK** is initialized (More on RxpSdk here[Add link]).
+The entry point of **Location Triggers** is run once, in order to inform the backend about the user's essential information - it is done automatically after **RxpSDK** is initialized (More on RxpSdk [here](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Rxp-module-integration)).
 You can run checkIn yourself by using
 ```Java
 APIResult<String> checkInApiResult = RXPClientProvider.client.checkIn(pushToken);
