@@ -12,7 +12,7 @@ dependencies {
 
 ## Simple product[](#simple-product)
 
-There are couple steps required before we can checkout a `Product`. In the most simple form we create a `CheckoutProduct` object which allows us to make a request for payment and delivery options and then checkout and buy:
+There are couple of steps required before we can checkout a `Product`. In the most simple form we create a `CheckoutProduct` object which allows us to make a request for payment and delivery options and then checkout and buy:
 
 ```java
 CheckoutProduct checkoutProduct = new CheckoutProduct();
@@ -295,7 +295,7 @@ RezolveSDK.peekInstance().getRezolveSession().getProductManager().getCartProduct
 
 ## Checkout cart[](#checkout-cart)
 
-Cart checkout wis very similar to product checkout, but instead of `CheckoutProduct` you need to provide `cartId`. First get payment and delivery options for your cart, then select relevant options and checkout cart:
+Cart checkout is very similar to product checkout, but instead of `CheckoutProduct` you need to provide `cartId`. First get payment and delivery options for your cart, then select relevant options and checkout cart:
 
 ```java
 RezolveSDK.peekInstance().getRezolveSession().getPaymentOptionManager().getCartOptions(
