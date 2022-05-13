@@ -28,7 +28,7 @@ merchantManager.getMerchants(context, MerchantManager.MerchantVisibility.VISIBLE
 });
 ```
 
-Sometimes, when the Merchant is no longer active it might be hidden. If user has bought something from such merchant you might still need it's details to give your user better experience. In Such case you can use `MerchantManager.MerchantVisibility.HIDDEN` or `ALL`.
+Sometimes, when the Merchant is no longer active it might be hidden. If user has bought something from such merchant you might still need it's details to give your user better experience. In such case you can use `MerchantManager.MerchantVisibility.HIDDEN` or `ALL`.
 
 `Merchant` object contains bunch of parameters which can be used to show it to the user. For reference please visit our SDK Doxygen documentation.
 
