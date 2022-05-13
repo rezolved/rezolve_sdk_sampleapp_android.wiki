@@ -8,7 +8,7 @@ dependencies {
 }
 ```
 
-As mentioned in the [previous section](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Consumer-Profile-Management) after session was established you can start to create, update get and delete various various items. There's a direct dependency between some of them. To create `PaymentCard` one of required fields is `addressId`. To get `addressId` you first need to create an `Address`, but to do that you need `phoneId`, which is returned after `phone` object is created.
+As mentioned in the [previous section](https://github.com/rezolved/rezolve_sdk_sampleapp_android/wiki/Consumer-Profile-Management) after session was established you can start to create, update get and delete various items. There's a direct dependency between some of them. To create `PaymentCard` one of the required fields is `addressId`. To get `addressId` you first need to create an `Address`, but to do that you need `phoneId`, which is returned after `phone` object is created.
 
 ```java
 Phone myPhone = new Phone();
