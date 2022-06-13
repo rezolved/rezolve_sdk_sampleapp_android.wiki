@@ -34,8 +34,8 @@ allprojects {
 Now you can declare Rezolve SDK dependencies in your application module's `build.gradle`: 
 ```js
 dependencies {
-    def rezolveSdkVersion = "3.2.0"
-    def rezolveSdkScanVersion = "3.2.0"
+    def rezolveSdkVersion = "3.2.1"
+    def rezolveSdkScanVersion = "3.2.1"
     // ...
 
     // core SDK, required for any other functionality
