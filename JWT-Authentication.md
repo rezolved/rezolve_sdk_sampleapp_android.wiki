@@ -26,7 +26,7 @@ When a user logs in to your auth system, generate a new Login JWT and supply to 
 > 
 > Use [https://www.epochconverter.com/](https://www.epochconverter.com/) to generate the token expiration in Epoch time.
 > 
-> [Click here for screenshots showing registration using jwt.io and Postman.](https://docs.rezolve.com/docs/android/images/postman-example.zip)
+> [Click here for screenshots showing registration using jwt.io and Postman.](http://docs.rezolve.com/docs/android/images/postman-example.zip)
 
 ### Requirements[](#requirements)
 You must possess:
