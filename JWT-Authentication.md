@@ -19,7 +19,7 @@ When a user logs in to your auth system, generate a new Login JWT and supply to 
 |deviceId|An id that is randomly generated upon app install and stored. This id is placed in both the JWT payload and x-header sent by the SDK. The Rezolve server checks that these values match to deter request origin spoofing. All calls except Registration calls require this.|
 
 ## JWT Flow[](#jwt-flow)
-[JWT Flow Chart](https://docs.rezolve.com/docs/android/images/wsd-jwt-flow.png)
+[JWT Flow Chart](http://docs.rezolve.com/docs/android/images/wsd-jwt-flow.png)
 
 ## Create the Registration JWT[](#jwt-registration)
 > :information_source:  **Note:** For testing via cURL or Postman without a server-side JWT library, you can use [https://jwt.io/#debugger](https://jwt.io/#debugger) to generate valid JWT tokens.
