@@ -267,3 +267,26 @@ val geofenceDetector = GoogleGeofenceDetector.Builder()
                 .transitionTypes(GoogleGeofenceDetector.TRANSITION_TYPE_ENTER or GoogleGeofenceDetector.TRANSITION_TYPE_EXIT)
                 .build(context)
 ```
+
+### Required permissions[](#permissions)
+
+Certain system permissions are required to successfully detect geofences. Obviously to provide location updates you need to obtain device position:
+
+```kotlin
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+```
+
+Since Android Api Level 26 in order to register geofences access to background location is required:
+
+```kotlin
+<uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+```
+
+Also, since Android 33 to show notifications in a system bar another permission is needed:
+
+```kotlin
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+```
+
+Please keep in mind that these are runtime permissions, which means user has to opt-in after they start the app.
