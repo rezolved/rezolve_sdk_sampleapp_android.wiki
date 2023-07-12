@@ -289,4 +289,4 @@ Also, since Android 33 to show notifications in a system bar another permission 
 <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 ```
 
-Please keep in mind that these are runtime permissions, which means user has to opt-in after they start the app. For more information please refer to [official android docummentation](#https://developer.android.com/training/permissions/requesting).
+Please keep in mind that these are runtime permissions, which means user has to opt-in after they start the app. For more information please refer to [official android docummentation](https://developer.android.com/training/permissions/requesting).
